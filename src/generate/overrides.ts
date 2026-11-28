@@ -11,6 +11,15 @@ import { clone, deepAssign } from "./utils.ts";
 type DeepPartial<T> = PartialDeep<T, { recurseIntoArrays: true }>;
 type ModelOverride = DeepPartial<Model> | ((prev: Model) => DeepPartial<Model>);
 
+const decisionApiOverrides = new Map([
+  ["openai", "openai-decisions"],
+  ["typesafe", "jev"],
+]);
+
+export function decisionApiOverride(providerId: string): string | undefined {
+  return decisionApiOverrides.get(providerId);
+}
+
 const officialFeaturedProviderIds = [
   "anthropic",
   "deepseek",
@@ -42,6 +51,7 @@ const officialOnlyProviderIds = [
   "spark",
   "stepfun",
   "taichu",
+  "typesafe",
   "upstage",
   "wenxin",
   "xiaomi",

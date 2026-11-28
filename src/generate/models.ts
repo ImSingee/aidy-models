@@ -16,6 +16,7 @@ import {
   normalizeModelsDevReasoningEffort,
 } from "./reasoning.ts";
 import { inferModelType, normalizeModelType } from "./model-types.ts";
+import { decisionApiOverride } from "./overrides.ts";
 import { convertFlatCostPricing, convertLobehubPricing } from "./pricing.ts";
 import {
   clone,
@@ -448,9 +449,8 @@ export function finalizeModel(
 
   finalized.type = finalized.type ?? inferModelType(finalized);
   if (finalized.type !== "chat") {
-    // `api` and `compat` describe the chat protocol. An explicit null keeps
-    // non-chat models from inheriting the provider's chat `api`.
-    finalized.api = null;
+    finalized.api =
+      finalized.type === "decision" ? (decisionApiOverride(providerId) ?? null) : null;
     delete finalized.compat;
     if (finalized.type === "embedding") {
       delete finalized.maxOutput;

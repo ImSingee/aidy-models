@@ -1,8 +1,6 @@
 import type { Provider } from "../types.ts";
 
 export const MODELS_DEV_URL = "https://models.dev/api.json";
-export const LOBEHUB_URL =
-  "https://raw.githubusercontent.com/ImSingee/lobehub-models/refs/heads/master/models.json";
 export const COPILOT_BASE_URL = "https://api.individual.githubcopilot.com";
 export const OPENCODE_BASE_URL = "https://opencode.ai/zen/v1";
 export const OPENCODE_ANTHROPIC_BASE_URL = "https://opencode.ai/zen";
@@ -37,7 +35,7 @@ export const PROVIDER_ID_MAP: Record<string, string> = {
   "302ai": "ai302",
   "amazon-bedrock": "bedrock",
   "fireworks-ai": "fireworksai",
-  "github-copilot": "githubCopilot",
+  "github-copilot": "githubcopilot",
   "github-models": "github",
   "google-vertex": "vertexai",
   "novita-ai": "novita",
@@ -49,6 +47,14 @@ export const PROVIDER_ID_MAP: Record<string, string> = {
   "moonshotai": "moonshot",
   "vercel-ai-gateway": "vercelaigateway",
   "xiaomi": "xiaomimimo",
+  "bailianCodingPlan": "bailiancodingplan",
+  "glmCodingPlan": "glmcodingplan",
+  "kimiCodingPlan": "kimicodingplan",
+  "minimaxCodingPlan": "minimaxcodingplan",
+  "opencodeCodingPlan": "opencodecodingplan",
+  "opencodeZen": "opencodezen",
+  "superGrok": "supergrok",
+  "volcengineCodingPlan": "volcenginecodingplan",
 };
 
 export const PROVIDER_DEFAULTS: Record<string, ProviderDefaults> = {
@@ -56,6 +62,7 @@ export const PROVIDER_DEFAULTS: Record<string, ProviderDefaults> = {
     api: "openai-responses",
     baseUrl: "https://api.openai.com/v1",
   },
+  "typesafe": { baseUrl: "https://api.typesafe.ai/v1" },
   "anthropic": {
     api: "anthropic-messages",
     baseUrl: "https://api.anthropic.com",
@@ -125,7 +132,7 @@ export const PROVIDER_DEFAULTS: Record<string, ProviderDefaults> = {
   "bfl": { api: "openai-completions" },
 };
 
-// Reverse: lobehub ID -> canonical (models.dev) ID
+// Reverse: lobehub ID -> canonical provider ID
 export const LOBEHUB_TO_CANONICAL: Record<string, string> = {};
 for (const [modelsDevId, lobehubId] of Object.entries(PROVIDER_ID_MAP)) {
   LOBEHUB_TO_CANONICAL[lobehubId] = modelsDevId;

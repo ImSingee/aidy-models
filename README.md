@@ -25,7 +25,7 @@ npx skills add ImSingee/aidy-models
 The current generator merges:
 
 - [models.dev](https://github.com/anomalyco/models.dev)
-- [lobehub](https://github.com/lobehub/lobehub)
+- [LobeHub's official model-bank npm package](https://www.npmjs.com/package/model-bank)
 
 ## Generate
 
@@ -33,7 +33,12 @@ The current generator merges:
 bun run generate
 ```
 
-This rewrites `models.json`. Run the type checker with:
+This rewrites `models.json`. Each run resolves `model-bank@latest` from the npm
+registry and installs it (including its peer dependencies) in a temporary
+directory. No manual `model-bank` install is needed. The generator records the
+resolved version in `models.json`.
+
+Run the type checker with:
 
 ```bash
 bun install --frozen-lockfile
@@ -63,7 +68,8 @@ Generation metadata:
 
 - `generatedAt`: ISO timestamp of the last generation
 - `sources.modelsDev`: provider and model counts from `models.dev`
-- `sources.lobehub`: provider and model counts from Lobehub, plus `commitHash`
+- `sources.lobehub`: provider and model counts from LobeHub, plus the resolved
+  `model-bank` version (`version`)
 - `merged`: counts after merge and normalization
 - `overridesApplied`: number of local overrides applied from `src/generate/overrides.ts`
 
@@ -94,10 +100,12 @@ Recommended precedence:
 3. For nested `compat`, merge `provider.compat` first and then `model.compat`
 
 Provider `api` and `compat` describe the default **chat** protocol and only
-apply to models with `type: "chat"`. Non-chat models carry an explicit
-`api: null` and no `compat`; treat `null` as "no chat protocol" and do not fall
-back to `provider.api` (a plain `model.api ?? provider.api` merge would
-re-inherit it). `baseUrl` and `headers` still apply to every model type.
+apply to models with `type: "chat"`. Non-chat models have no `compat` and
+carry either an explicit model protocol (such as `jev` or `openai-decisions`
+for first-party decision models) or `api: null`. Treat `null` as "no declared
+protocol" and do not fall back to `provider.api` (a plain
+`model.api ?? provider.api` merge would re-inherit it). `baseUrl` and
+`headers` still apply to every model type.
 
 This matters for fields such as:
 
@@ -147,7 +155,7 @@ Example:
 
 - `id`: model id used by the provider API
 - `name`: display name
-- `api`: optional model-level API override; `null` on non-chat models
+- `api`: optional model-level API override; `null` on non-chat models unless a model protocol is declared
 - `baseUrl`: optional model-level base URL override
 - `headers`: optional model-level static headers
 - `compat`: optional model-level compatibility overrides
@@ -539,6 +547,8 @@ Current `api` values used in this registry include:
 
 - `openai-completions`
 - `openai-responses`
+- `openai-decisions`
+- `jev`
 - `azure-openai-responses`
 - `anthropic-messages`
 - `bedrock-converse-stream`
