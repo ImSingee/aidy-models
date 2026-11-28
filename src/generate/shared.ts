@@ -62,6 +62,7 @@ export const PROVIDER_DEFAULTS: Record<string, ProviderDefaults> = {
     api: "openai-responses",
     baseUrl: "https://api.openai.com/v1",
   },
+  "typesafe": { baseUrl: "https://api.typesafe.ai/v1" },
   "anthropic": {
     api: "anthropic-messages",
     baseUrl: "https://api.anthropic.com",
