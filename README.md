@@ -100,10 +100,12 @@ Recommended precedence:
 3. For nested `compat`, merge `provider.compat` first and then `model.compat`
 
 Provider `api` and `compat` describe the default **chat** protocol and only
-apply to models with `type: "chat"`. Non-chat models carry an explicit
-`api: null` and no `compat`; treat `null` as "no chat protocol" and do not fall
-back to `provider.api` (a plain `model.api ?? provider.api` merge would
-re-inherit it). `baseUrl` and `headers` still apply to every model type.
+apply to models with `type: "chat"`. Non-chat models have no `compat` and
+carry either an explicit model protocol (such as `jev` or `openai-decisions`
+for first-party decision models) or `api: null`. Treat `null` as "no declared
+protocol" and do not fall back to `provider.api` (a plain
+`model.api ?? provider.api` merge would re-inherit it). `baseUrl` and
+`headers` still apply to every model type.
 
 This matters for fields such as:
 
@@ -153,7 +155,7 @@ Example:
 
 - `id`: model id used by the provider API
 - `name`: display name
-- `api`: optional model-level API override; `null` on non-chat models
+- `api`: optional model-level API override; `null` on non-chat models unless a model protocol is declared
 - `baseUrl`: optional model-level base URL override
 - `headers`: optional model-level static headers
 - `compat`: optional model-level compatibility overrides
@@ -545,6 +547,8 @@ Current `api` values used in this registry include:
 
 - `openai-completions`
 - `openai-responses`
+- `openai-decisions`
+- `jev`
 - `azure-openai-responses`
 - `anthropic-messages`
 - `bedrock-converse-stream`

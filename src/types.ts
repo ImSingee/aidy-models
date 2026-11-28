@@ -152,8 +152,8 @@ export interface Model {
   id: string;
   name: string;
   /**
-   * Chat protocol. `null` on non-chat models: they must not inherit the
-   * provider's chat `api`.
+   * Model protocol. `null` means the model has no declared protocol and must
+   * not inherit the provider's chat `api`.
    */
   api?: string | null;
   baseUrl?: string;
