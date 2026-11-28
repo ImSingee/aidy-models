@@ -152,7 +152,8 @@ export function mergeProviders(
     const lhSdkType: string | undefined = lhProvider?.settings?.sdkType;
     const lhApi = lhSdkType ? SDK_TO_API[lhSdkType] : undefined;
     const mdBaseUrl: string | undefined = mdProvider.api;
-    const lhBaseUrl: string | undefined = lhProvider?.proxyUrl?.placeholder;
+    const lhBaseUrl: string | undefined =
+      lhProvider?.proxyUrl?.placeholder ?? lhProvider?.settings?.proxyUrl?.placeholder;
     const resolvedApi = defaults?.api ?? lhApi ?? inferApi(mdBaseUrl);
     const resolvedBaseUrl = defaults?.baseUrl ?? mdBaseUrl ?? lhBaseUrl;
     const rawMeta = mergeRecords(
@@ -199,7 +200,10 @@ export function mergeProviders(
     const lhSdkType: string | undefined = lhProvider.settings?.sdkType;
     const lhApi = lhSdkType ? SDK_TO_API[lhSdkType] : undefined;
     const resolvedApi = defaults?.api ?? lhApi;
-    const resolvedBaseUrl = defaults?.baseUrl ?? lhProvider.proxyUrl?.placeholder;
+    const resolvedBaseUrl =
+      defaults?.baseUrl ??
+      lhProvider.proxyUrl?.placeholder ??
+      lhProvider.settings?.proxyUrl?.placeholder;
     const rawMeta = mergeRecords(
       isRecord(lhProvider.settings) ? lhProvider.settings : undefined,
       compactObject({
