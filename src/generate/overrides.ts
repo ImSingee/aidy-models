@@ -42,6 +42,7 @@ const officialOnlyProviderIds = [
   "spark",
   "stepfun",
   "taichu",
+  "typesafe",
   "upstage",
   "wenxin",
   "xiaomi",

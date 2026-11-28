@@ -207,7 +207,7 @@ export interface SourceMeta {
 }
 
 export interface ModelsDatabaseSourceMeta extends SourceMeta {
-  commitHash?: string;
+  version?: string;
 }
 
 export interface ModelsDatabase {

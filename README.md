@@ -25,7 +25,7 @@ npx skills add ImSingee/aidy-models
 The current generator merges:
 
 - [models.dev](https://github.com/anomalyco/models.dev)
-- [lobehub](https://github.com/lobehub/lobehub)
+- [LobeHub's official model-bank npm package](https://www.npmjs.com/package/model-bank)
 
 ## Generate
 
@@ -33,7 +33,12 @@ The current generator merges:
 bun run generate
 ```
 
-This rewrites `models.json`. Run the type checker with:
+This rewrites `models.json`. Each run resolves `model-bank@latest` from the npm
+registry and installs it (including its peer dependencies) in a temporary
+directory. No manual `model-bank` install is needed. The generator records the
+resolved version in `models.json`.
+
+Run the type checker with:
 
 ```bash
 bun install --frozen-lockfile
@@ -63,7 +68,8 @@ Generation metadata:
 
 - `generatedAt`: ISO timestamp of the last generation
 - `sources.modelsDev`: provider and model counts from `models.dev`
-- `sources.lobehub`: provider and model counts from Lobehub, plus `commitHash`
+- `sources.lobehub`: provider and model counts from LobeHub, plus the resolved
+  `model-bank` version (`version`)
 - `merged`: counts after merge and normalization
 - `overridesApplied`: number of local overrides applied from `src/generate/overrides.ts`
 

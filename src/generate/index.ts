@@ -1,4 +1,5 @@
 import type { Model, ModelsDatabase, Provider, SourceMeta } from "../types.ts";
+import { fetchModelBankCatalog } from "./model-bank.ts";
 import {
   fallbackDerivedProviders,
   kimiCodingFallbackModels,
@@ -17,7 +18,6 @@ import { overrides } from "./overrides.ts";
 import { validatePricing } from "./pricing.ts";
 import { mergeProviders } from "./providers.ts";
 import {
-  LOBEHUB_URL,
   MODELS_DEV_URL,
   canonicalProviderId,
   lobehubIdFor,
@@ -30,14 +30,10 @@ import { fetchVercelAiGatewayCatalog } from "./vercel-ai-gateway.ts";
 type Logger = Pick<Console, "log">;
 
 type RawModelsDev = Record<string, any>;
-type RawLobehub = {
-  _meta?: { commitHash?: string };
-  providers?: Record<string, any>;
-  models?: Record<string, any[]>;
-};
+type RawLobehub = Awaited<ReturnType<typeof fetchModelBankCatalog>>;
 
 type SourceStats = {
-  lobehubMeta: SourceMeta & { commitHash: string };
+  lobehubMeta: RawLobehub["meta"];
   lobehubRaw: RawLobehub;
   manualMeta: SourceMeta;
   modelsDevMeta: SourceMeta;
@@ -66,25 +62,6 @@ function sumModelCount(modelsByProvider: Record<string, Model[]>): number {
   );
 }
 
-function sanitizeLobehubSource(raw: RawLobehub): RawLobehub {
-  const providers = { ...(raw.providers ?? {}) };
-  const models = { ...(raw.models ?? {}) };
-
-  // Exclude upstream providers that should not be merged into this registry.
-  // `lobehub` is self-referential, while `chatGPT` duplicates our manually
-  // maintained `openai-codex` provider.
-  for (const providerId of ["lobehub", "chatGPT"]) {
-    delete providers[providerId];
-    delete models[providerId];
-  }
-
-  return {
-    ...raw,
-    providers,
-    models,
-  };
-}
-
 async function fetchSources(logger: Logger): Promise<SourceStats> {
   logger.log("Fetching data sources...");
 
@@ -95,23 +72,17 @@ async function fetchSources(logger: Logger): Promise<SourceStats> {
     vercelAiGatewayCatalog,
   ] = await Promise.all([
     fetch(MODELS_DEV_URL).then((response) => response.json() as Promise<RawModelsDev>),
-    fetch(LOBEHUB_URL).then((response) => response.json() as Promise<RawLobehub>),
+    fetchModelBankCatalog(),
     fetchOpenRouterCatalog(),
     fetchVercelAiGatewayCatalog(),
   ]);
-  const sanitizedLobehubRaw = sanitizeLobehubSource(lobehubRaw);
-
   const modelsDevProviderIds = Object.keys(modelsDevRaw);
   const modelsDevModelCount = modelsDevProviderIds.reduce(
     (sum, providerId) =>
       sum + Object.keys(modelsDevRaw[providerId]?.models ?? {}).length,
     0,
   );
-  const lobehubProviderIds = Object.keys(sanitizedLobehubRaw.providers ?? {});
-  const lobehubModelCount = Object.values(sanitizedLobehubRaw.models ?? {}).reduce(
-    (sum: number, models: unknown) => sum + (Array.isArray(models) ? models.length : 0),
-    0,
-  );
+  const { version, providerCount, modelCount } = lobehubRaw.meta;
 
   const manualProviderIds = new Set([
     ...Object.keys(manualProviders),
@@ -126,7 +97,7 @@ async function fetchSources(logger: Logger): Promise<SourceStats> {
     `  models.dev:           ${modelsDevProviderIds.length} providers, ${modelsDevModelCount} models`,
   );
   logger.log(
-    `  lobehub:              ${lobehubProviderIds.length} providers, ${lobehubModelCount} models`,
+    `  lobehub (model-bank@${version}): ${providerCount} providers, ${modelCount} models`,
   );
   logger.log(
     `  openrouter official:  ${openRouterCatalog.providerCount} providers, ${openRouterCatalog.modelCount} models`,
@@ -139,12 +110,8 @@ async function fetchSources(logger: Logger): Promise<SourceStats> {
   );
 
   return {
-    lobehubMeta: {
-      commitHash: sanitizedLobehubRaw._meta?.commitHash ?? "unknown",
-      providerCount: lobehubProviderIds.length,
-      modelCount: lobehubModelCount,
-    },
-    lobehubRaw: sanitizedLobehubRaw,
+    lobehubMeta: lobehubRaw.meta,
+    lobehubRaw,
     manualMeta: {
       providerCount: manualProviderIds.size,
       modelCount: manualModelCount,
@@ -173,7 +140,7 @@ function buildBaseModels(input: {
   modelsDevRaw: RawModelsDev;
 }): Record<string, Model[]> {
   const { lobehubRaw, mergedProviders, modelsDevRaw } = input;
-  const lobehubProviders = lobehubRaw.providers ?? {};
+  const lobehubProviders = lobehubRaw.providers;
   const mergedModels: Record<string, Model[]> = {};
   const allProviderIds = new Set<string>();
 
@@ -184,7 +151,7 @@ function buildBaseModels(input: {
     allProviderIds.add(canonicalProviderId(modelsDevId, "modelsDev"));
   }
 
-  for (const lobehubId of Object.keys(lobehubRaw.models ?? {})) {
+  for (const lobehubId of Object.keys(lobehubRaw.models)) {
     allProviderIds.add(canonicalProviderId(lobehubId, "lobehub"));
   }
 
@@ -201,7 +168,7 @@ function buildBaseModels(input: {
     const lobehubProviderId =
       lobehubIdFor(canonicalId, lobehubProviders) ?? canonicalId;
     const lhModelsRaw: Array<Record<string, any>> =
-      lobehubRaw.models?.[lobehubProviderId] ?? [];
+      lobehubRaw.models[lobehubProviderId] ?? [];
     const lhMap = new Map<string, Model>();
     for (const rawModel of lhModelsRaw) {
       if (rawModel.id) {
