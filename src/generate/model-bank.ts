@@ -27,16 +27,24 @@ export async function fetchModelBankCatalog() {
       throw new Error(`Failed to install model-bank (Bun exited with code ${exitCode})`);
     }
 
-    const [{ LOBE_DEFAULT_MODEL_LIST }, { DEFAULT_MODEL_PROVIDER_LIST }, { version }] =
+    const [{ LOBE_DEFAULT_MODEL_LIST }, { getDefaultModelProviderList }, { version }] =
       await Promise.all([
         import(Bun.resolveSync("model-bank", cwd)),
         import(Bun.resolveSync("model-bank/modelProviders", cwd)),
         Bun.file(join(cwd, "node_modules/model-bank/package.json")).json(),
       ]);
 
+    const providerList = getDefaultModelProviderList?.();
+    if (!Array.isArray(providerList) || providerList.length === 0) {
+      throw new Error(`model-bank@${version}: missing or empty default provider list`);
+    }
+    if (!Array.isArray(LOBE_DEFAULT_MODEL_LIST) || LOBE_DEFAULT_MODEL_LIST.length === 0) {
+      throw new Error(`model-bank@${version}: missing or empty default model list`);
+    }
+
     // LobeHub is self-referential; ChatGPT duplicates our manual openai-codex provider.
     const providers = Object.fromEntries(
-      (DEFAULT_MODEL_PROVIDER_LIST as ProviderCard[])
+      (providerList as ProviderCard[])
         .filter(({ id }) => !excludedProviders.has(id))
         .map((provider) => [provider.id, provider]),
     );
