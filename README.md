@@ -566,8 +566,10 @@ Current `api` values used in this registry include:
 ### Current Claude thinking restrictions
 
 `compat.anthropic.supportsThinkingDisabled: false` means callers must not send
-`thinking.type = "disabled"`. Opus 5.5 and Fable 5.1 always use adaptive thinking.
-Sonnet 5.5 accepts `between_tools` only at the efforts listed in
+`thinking.type = "disabled"`. Opus 5.6, Sonnet 5.6, Fable 5.2, Opus 5.5 and
+Fable 5.1 always use adaptive thinking. Haiku 5.5 accepts `disabled` only at
+`high` effort or below, which a boolean cannot express, so the field is absent
+there. Only Sonnet 5.5 accepts `between_tools`, at the efforts listed in
 `compat.anthropic.betweenToolsEffort` (`low`, `medium`, `high`); that mode does not
 accept a thinking budget or display options. `supportsForcedToolChoice: false`
 means `tool_choice` must use `auto` or `none`, rather than `any` or a named tool.
