@@ -535,12 +535,26 @@ const openAIServiceTierModels: Array<[string, ModelOverride]> = [
 // Current first-party pricing only. Do not copy these rates or speed tiers to
 // Bedrock, Vertex, OpenRouter, Azure, or ChatGPT-authenticated Codex.
 // https://platform.claude.com/docs/en/about-claude/pricing
-function currentClaudePricing(input: number, output: number, cacheRead: number, fast = false): ModelOverride {
+function currentClaudePricing(
+  input: number,
+  output: number,
+  cacheRead: number,
+  fast = false,
+  /** Higher rates once total input exceeds `above` million tokens. */
+  longPrompt?: { above: number; factor: number },
+): ModelOverride {
   const pricing = anthropicPromptCachingPricing(input, output, { cacheRead });
   const factors = (factor: number) => Object.fromEntries(
     Object.keys(pricing.basePricing).map((key) => [key, factor]),
   );
   pricing.adjustments!.push(
+    ...(longPrompt
+      ? [{
+        mode: "multiplier" as const,
+        when: { textTotalInput: [longPrompt.above, "infinity"] as [number, "infinity"] },
+        values: factors(longPrompt.factor),
+      }]
+      : []),
     ...(fast ? [{ mode: "multiplier" as const, when: { fastMode: true }, values: factors(2) }] : []),
   );
   return {
@@ -552,6 +566,11 @@ function currentClaudePricing(input: number, output: number, cacheRead: number, 
 }
 
 const currentClaudeModels: Array<[string, ModelOverride]> = [
+  ["anthropic/claude-fable-5-2", currentClaudePricing(8, 40, 0.2, true)],
+  // Fast mode for Opus 5.6 exists only on Google Cloud, not on the Claude API.
+  ["anthropic/claude-opus-5-6", currentClaudePricing(4, 20, 0.2)],
+  ["anthropic/claude-sonnet-5-6", currentClaudePricing(2, 10, 0.1)],
+  ["anthropic/claude-haiku-5-5", currentClaudePricing(0.1, 0.5, 0.01, false, { above: 0.1, factor: 5 })],
   ["anthropic/claude-fable-5-1", currentClaudePricing(10, 50, 0.25)],
   ["anthropic/claude-opus-5-5", currentClaudePricing(4, 20, 0.2, true)],
   ["anthropic/claude-sonnet-5-5", currentClaudePricing(2, 10, 0.2)],
