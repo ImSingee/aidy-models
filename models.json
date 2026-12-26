@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-25T23:50:49.708Z",
+    "generatedAt": "2026-12-26T10:39:54.070Z",
     "sources": {
       "modelsDev": {
         "providerCount": 330,
-        "modelCount": 10839
+        "modelCount": 10844
       },
       "lobehub": {
         "version": "1.0.20261224122058",
@@ -13,7 +13,7 @@
       },
       "openRouter": {
         "providerCount": 1,
-        "modelCount": 490
+        "modelCount": 491
       },
       "vercelAiGateway": {
         "providerCount": 1,
@@ -30,7 +30,7 @@
     },
     "merged": {
       "providerCount": 383,
-      "modelCount": 12733
+      "modelCount": 12738
     },
     "overridesApplied": 91
   },
@@ -84349,6 +84349,51 @@
         }
       },
       {
+        "id": "moonshotai/Kimi-K3.1-Pro-TEE",
+        "name": "Kimi K3.1 Pro TEE",
+        "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
+        "type": "chat",
+        "family": "kimi-pro",
+        "releasedAt": "2026-10-23",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "none",
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 65535,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 2,
+            "textOutput": 10,
+            "textInput_cacheRead": 0.2
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
         "id": "orcarouter/Qwen3.8-27B-Uncensored-TEE",
         "name": "Qwen3.8 27B Uncensored TEE",
         "description": "Dense 27B vision-language model for coding, agent tasks, and image and video understanding",
@@ -84738,6 +84783,49 @@
             "textInput": 0.0306,
             "textOutput": 0.1223,
             "textInput_cacheRead": 0.00306
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "tencent/Hy4.1-Flash-TEE",
+        "name": "Hy4.1 Flash TEE",
+        "description": "Tencent's updated 220B-parameter (12B active) multimodal MoE model in the Hy flash line, with scaled-up post-training for knowledge work, frontend development, and computer use, image understanding, and a 1M-token context window.",
+        "type": "chat",
+        "family": "hy-flash",
+        "releasedAt": "2026-12-24",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "none",
+            "high"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.15,
+            "textOutput": 0.6,
+            "textInput_cacheRead": 0.015
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -136785,9 +136873,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.075,
-            "textOutput": 0.3,
-            "textInput_cacheRead": 0.0075
+            "textInput": 0.135,
+            "textOutput": 0.54,
+            "textInput_cacheRead": 0.015
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -144976,18 +145064,20 @@
         "abilities": {
           "toolCall": true,
           "reasoning": true,
-          "attachment": false,
+          "attachment": true,
           "temperature": true,
           "structuredOutput": true,
           "interleaved": {
             "field": "reasoning_content"
-          }
+          },
+          "vision": true
         },
         "contextWindow": 327680,
         "maxOutput": 32768,
         "modalities": {
           "input": [
-            "text"
+            "text",
+            "image"
           ],
           "output": [
             "text"
@@ -184738,9 +184828,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 1.3,
-            "textOutput": 2.6,
-            "textInput_cacheRead": 0.1
+            "textInput": 0.8,
+            "textOutput": 2.4,
+            "textInput_cacheRead": 0.045
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -184830,9 +184920,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.051,
-            "textOutput": 0.25,
-            "textInput_cacheRead": 0.0021
+            "textInput": 0.045,
+            "textOutput": 0.27,
+            "textInput_cacheRead": 0.0025
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -185103,9 +185193,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.0455,
-            "textOutput": 0.221,
-            "textInput_cacheRead": 0.02275
+            "textInput": 0.05625,
+            "textOutput": 0.16875,
+            "textInput_cacheRead": 0.028125
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -185142,7 +185232,7 @@
         "pricing": {
           "basePricing": {
             "textInput": 0.069,
-            "textOutput": 0.115,
+            "textOutput": 0.116,
             "textInput_cacheRead": 0.034
           },
           "currency": "USD",
@@ -186261,9 +186351,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.91,
-            "textOutput": 4.925,
-            "textInput_cacheRead": 0.0793
+            "textInput": 0.66,
+            "textOutput": 4.01,
+            "textInput_cacheRead": 0.059
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -186770,8 +186860,8 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.12,
-            "textOutput": 0.24
+            "textInput": 0.17,
+            "textOutput": 0.34
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -188395,9 +188485,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.5625,
+            "textInput": 0.55,
             "textOutput": 1.8,
-            "textInput_cacheRead": 0.105
+            "textInput_cacheRead": 0.1
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -188437,9 +188527,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.0774,
-            "textOutput": 1.554,
-            "textInput_cacheRead": 0.0765
+            "textInput": 0.4,
+            "textOutput": 0.8,
+            "textInput_cacheRead": 0.03
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -188523,9 +188613,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 1.19,
-            "textOutput": 3.74,
-            "textInput_cacheRead": 0.221
+            "textInput": 1,
+            "textOutput": 3.5,
+            "textInput_cacheRead": 0.22
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -211761,7 +211851,7 @@
           "structuredOutput": true
         },
         "contextWindow": 1048576,
-        "maxOutput": 393216,
+        "maxOutput": 384000,
         "modalities": {
           "input": [
             "text"
@@ -222419,7 +222509,7 @@
       },
       {
         "id": "prime-intellect/intellect-4",
-        "name": "Prime Intellect: INTELLECT-4 (new)",
+        "name": "Prime Intellect: INTELLECT-4",
         "description": "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for long-running agentic work. It is trained as a recursive language model: it acts by writing...",
         "type": "chat",
         "family": "intellect",
@@ -223599,9 +223689,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.45,
-            "textOutput": 3,
-            "textInput_cacheRead": 0.22
+            "textInput": 0.5,
+            "textOutput": 3.6,
+            "textInput_cacheRead": 0.3
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -224672,8 +224762,8 @@
           "structuredOutput": true,
           "vision": true
         },
-        "contextWindow": 262144,
-        "maxOutput": 262144,
+        "contextWindow": 1048576,
+        "maxOutput": 235929,
         "modalities": {
           "input": [
             "text",
@@ -226171,6 +226261,49 @@
             "textInput": 0.07,
             "textOutput": 0.281,
             "textInput_cacheRead": 0.003
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "tencent/hy4.1-flash:tee",
+        "name": "Tencent: Hy4.1 flash (TEE)",
+        "description": "Hy4.1 flash is an open-weight multimodal reasoning model from Tencent, with 12B active parameters, roughly a quarter of the flagship [Hy4](https://openrouter.ai/tencent/hy4). It accepts text and image input, has a 1M-token...",
+        "type": "chat",
+        "family": "hy-flash",
+        "releasedAt": "2026-12-24",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "none",
+            "high"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.15,
+            "textOutput": 0.6,
+            "textInput_cacheRead": 0.015
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -308050,9 +308183,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.075,
-            "textOutput": 0.225,
-            "textInput_cacheRead": 0.0375
+            "textInput": 0.05625,
+            "textOutput": 0.16875,
+            "textInput_cacheRead": 0.028125
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -312253,7 +312386,7 @@
           "vision": true
         },
         "contextWindow": 1048576,
-        "maxOutput": 1048576,
+        "maxOutput": 943718,
         "modalities": {
           "input": [
             "text",
@@ -312743,7 +312876,7 @@
           "temperature": true,
           "structuredOutput": false
         },
-        "contextWindow": 512288,
+        "contextWindow": 1000000,
         "maxOutput": 65536,
         "modalities": {
           "input": [
@@ -337932,9 +338065,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 1.69,
-            "textOutput": 5.031,
-            "textInput_cacheRead": 0.13
+            "textInput": 1.521,
+            "textOutput": 3.042,
+            "textInput_cacheRead": 0.117
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338014,8 +338147,8 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.767,
-            "textOutput": 1.027
+            "textInput": 0.117,
+            "textOutput": 0.3744
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338139,9 +338272,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 6.5,
-            "textOutput": 39,
-            "textInput_cacheRead": 0.65
+            "textInput": 5.85,
+            "textOutput": 35.1,
+            "textInput_cacheRead": 0.585
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338222,8 +338355,8 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.39,
-            "textOutput": 1.3
+            "textInput": 0.351,
+            "textOutput": 1.17
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338266,9 +338399,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.26,
-            "textOutput": 1.82,
-            "textInput_cacheRead": 0.195
+            "textInput": 0.234,
+            "textOutput": 1.638,
+            "textInput_cacheRead": 0.0468
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338311,9 +338444,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 2.6,
-            "textOutput": 7.8,
-            "textInput_cacheRead": 0.65
+            "textInput": 2.34,
+            "textOutput": 7.02,
+            "textInput_cacheRead": 0.585
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338352,9 +338485,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.52,
-            "textOutput": 2.0202,
-            "textInput_cacheRead": 0.25688
+            "textInput": 0.702,
+            "textOutput": 1.287,
+            "textInput_cacheRead": 0.234
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -367770,9 +367903,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.04,
-            "textOutput": 0.3,
-            "textInput_cacheRead": 0.0111
+            "textInput": 0.045,
+            "textOutput": 0.25,
+            "textInput_cacheRead": 0.0025
           }
         }
       },
@@ -367945,8 +368078,8 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.03,
-            "textOutput": 0.176,
+            "textInput": 0.026,
+            "textOutput": 0.151,
             "textInput_cacheRead": 0.001
           }
         },
@@ -370480,9 +370613,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.089,
-            "textOutput": 0.148,
-            "textInput_cacheRead": 0.044
+            "textInput": 0.069,
+            "textOutput": 0.116,
+            "textInput_cacheRead": 0.034
           }
         }
       },
@@ -372256,9 +372389,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.075,
-            "textOutput": 0.3,
-            "textInput_cacheRead": 0.0075
+            "textInput": 0.15,
+            "textOutput": 0.6,
+            "textInput_cacheRead": 0.015
           }
         }
       },
@@ -382462,6 +382595,53 @@
             "textInput": 0.035,
             "textOutput": 0.1405,
             "textInput_cacheRead": 0.0015
+          }
+        }
+      },
+      {
+        "id": "tencent/hy4.1-flash:tee",
+        "name": "Tencent: Hy4.1 flash (TEE)",
+        "description": "Hy4.1 flash is an open-weight multimodal reasoning model from Tencent, with 12B active parameters, roughly a quarter of the flagship [Hy4](https://openrouter.ai/tencent/hy4). It accepts text and image input, has a 1M-token...",
+        "type": "chat",
+        "family": "hy-flash",
+        "releasedAt": "2026-12-24",
+        "knowledge": null,
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "none",
+            "high"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "vision": true,
+          "structuredOutput": true,
+          "search": false,
+          "imageOutput": false,
+          "video": false,
+          "attachment": false,
+          "temperature": false
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "currency": "USD",
+          "unit": "millionTokens",
+          "basePricing": {
+            "textInput": 0.15,
+            "textOutput": 0.6,
+            "textInput_cacheRead": 0.015
           }
         }
       },
@@ -433667,7 +433847,7 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.06,
+            "textInput": 0.05,
             "textOutput": 0.24
           },
           "currency": "USD",
@@ -439930,9 +440110,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.2781,
-            "textOutput": 1.1124,
-            "textInput_cacheRead": 0.005562
+            "textInput": 0.24411,
+            "textOutput": 0.97644,
+            "textInput_cacheRead": 0.0048822
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -476906,7 +477086,7 @@
           "vision": true
         },
         "contextWindow": 1048576,
-        "maxOutput": 393216,
+        "maxOutput": 384000,
         "modalities": {
           "input": [
             "text",
@@ -481884,7 +482064,7 @@
           "temperature": false,
           "structuredOutput": true
         },
-        "contextWindow": 41000,
+        "contextWindow": 131072,
         "maxOutput": 32768,
         "modalities": {
           "input": [
@@ -483715,8 +483895,8 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.07385,
-            "textOutput": 0.296455,
+            "textInput": 0.05908,
+            "textOutput": 0.237375,
             "textInput_cacheRead": 0.01
           },
           "currency": "USD",
@@ -491874,6 +492054,52 @@
             "textInput": 5,
             "textOutput": 25,
             "textInput_cacheRead": 0.375
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash",
+        "description": "Smaller, faster multimodal Kimi model with a 1M-token context window and always-on reasoning for everyday coding, research, and agentic tasks",
+        "type": "chat",
+        "family": "kimi-flash",
+        "releasedAt": "2026-12-22",
+        "openWeights": false,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": false,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1000000,
+        "maxOutput": 131072,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.3,
+            "textOutput": 1.2,
+            "textInput_cacheRead": 0.006
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -525651,7 +525877,8 @@
         "modalities": {
           "input": [
             "text",
-            "image"
+            "image",
+            "video"
           ],
           "output": [
             "text"
