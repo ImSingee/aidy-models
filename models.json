@@ -1,19 +1,19 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-26T10:39:54.070Z",
+    "generatedAt": "2026-12-27T10:45:04.035Z",
     "sources": {
       "modelsDev": {
         "providerCount": 330,
-        "modelCount": 10844
+        "modelCount": 10871
       },
       "lobehub": {
-        "version": "1.0.20261224122058",
+        "version": "1.0.20261227103949",
         "providerCount": 90,
         "modelCount": 2026
       },
       "openRouter": {
         "providerCount": 1,
-        "modelCount": 491
+        "modelCount": 496
       },
       "vercelAiGateway": {
         "providerCount": 1,
@@ -30,7 +30,7 @@
     },
     "merged": {
       "providerCount": 383,
-      "modelCount": 12738
+      "modelCount": 12766
     },
     "overridesApplied": 91
   },
@@ -16029,7 +16029,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -19504,7 +19504,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -37790,7 +37790,7 @@
             "textInput": 4,
             "textOutput": 20,
             "textInput_cacheRead": 0.2,
-            "textInput_cacheWrite": 0.2
+            "textInput_cacheWrite": 4
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -37891,7 +37891,7 @@
             "textInput": 4,
             "textOutput": 20,
             "textInput_cacheRead": 0.2,
-            "textInput_cacheWrite": 0.2
+            "textInput_cacheWrite": 4
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -48962,7 +48962,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -54720,7 +54720,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -83735,7 +83735,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -83756,9 +83756,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.85,
-            "textOutput": 2.65,
-            "textInput_cacheRead": 0.028475
+            "textInput": 1.6,
+            "textOutput": 5.05,
+            "textInput_cacheRead": 0.0544
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -83881,9 +83881,48 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.165,
-            "textOutput": 0.55,
-            "textInput_cacheRead": 0.076065
+            "textInput": 0.7,
+            "textOutput": 2.4,
+            "textInput_cacheRead": 0.161
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V3.2-TEE",
+        "name": "DeepSeek V3.2 TEE",
+        "description": "Hybrid-reasoning DeepSeek model with thinking and non-thinking modes, sparse attention, and tool-use",
+        "type": "chat",
+        "family": "deepseek",
+        "releasedAt": "2025-12-01",
+        "knowledge": "2024-07",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          }
+        },
+        "contextWindow": 163840,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 1.42,
+            "textOutput": 4.7,
+            "textInput_cacheRead": 0.2982
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -84187,9 +84226,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.55,
-            "textOutput": 1.4,
-            "textInput_cacheRead": 0.077
+            "textInput": 0.65,
+            "textOutput": 3.35,
+            "textInput_cacheRead": 0.0065
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -84263,9 +84302,91 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.12,
-            "textOutput": 0.37,
-            "textInput_cacheRead": 0.0708
+            "textInput": 0.095,
+            "textOutput": 0.29,
+            "textInput_cacheRead": 0.05605
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "meta/Muse-Glimmer-1.5-30B-TEE",
+        "name": "Muse Glimmer 1.5 30B TEE",
+        "description": "Muse Glimmer 1.5 is a 30-billion-parameter dense open-weight multimodal model from Meta Superintelligence Labs, distilled from Muse Wonder for local agentic and coding workflows with a 1M-token context window.",
+        "type": "chat",
+        "family": "muse-glimmer",
+        "releasedAt": "2026-12-18",
+        "knowledge": "2026-02-28",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.3,
+            "textOutput": 1.2,
+            "textInput_cacheRead": 0.039
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "mistralai/Mistral-Nemo-Instruct-2407-TEE",
+        "name": "Mistral Nemo Instruct 2407 TEE",
+        "description": "Efficient Mistral-NVIDIA open model for multilingual chat and local deployment",
+        "type": "chat",
+        "family": "mistral-nemo",
+        "releasedAt": "2024-07-18",
+        "knowledge": "2024-07",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true
+        },
+        "contextWindow": 131072,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.03,
+            "textOutput": 0.03,
+            "textInput_cacheRead": 0.015
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -84385,9 +84506,55 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 2,
-            "textOutput": 10,
-            "textInput_cacheRead": 0.2
+            "textInput": 2.7,
+            "textOutput": 13.5,
+            "textInput_cacheRead": 0.27
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "openai/gpt-oss-120b-TEE",
+        "name": "GPT OSS 120B TEE",
+        "description": "Open GPT reasoning model for self-hosted agents and controllable deployments",
+        "type": "chat",
+        "family": "gpt-oss",
+        "releasedAt": "2025-08-05",
+        "knowledge": "2024-06",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          }
+        },
+        "contextWindow": 131072,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.12,
+            "textOutput": 0.5,
+            "textInput_cacheRead": 0.042
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -84432,6 +84599,113 @@
             "textInput": 0.1,
             "textOutput": 2,
             "textInput_cacheRead": 0.05
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "Qwen/Qwen3-30B-A3B-Instruct-2507-TEE",
+        "name": "Qwen3 30B A3B Instruct 2507 TEE",
+        "description": "Updated compact Qwen3 MoE instruct model for multilingual chat, coding, and tool use",
+        "type": "chat",
+        "family": "qwen",
+        "releasedAt": "2025-07-28",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.1,
+            "textOutput": 0.32,
+            "textInput_cacheRead": 0.05
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "Qwen/Qwen3-Coder-Next-TEE",
+        "name": "Qwen3 Coder Next TEE",
+        "description": "Open-weight Qwen coding model for agents, repository edits, and multi-turn tool use",
+        "type": "chat",
+        "family": "qwen-coder",
+        "releasedAt": "2026-02-03",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.11,
+            "textOutput": 0.8,
+            "textInput_cacheRead": 0.0495
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "Qwen/Qwen3-VL-30B-A3B-Instruct-TEE",
+        "name": "Qwen3 VL 30B A3B Instruct TEE",
+        "description": "Open vision-language MoE model for image and video understanding, documents, and visual agents",
+        "type": "chat",
+        "family": "qwen-vl",
+        "releasedAt": "2025-10-04",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 16384,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.17,
+            "textOutput": 0.65,
+            "textInput_cacheRead": 0.085
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -84705,9 +84979,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.036,
-            "textOutput": 0.22,
-            "textInput_cacheRead": 0.0018
+            "textInput": 0.06,
+            "textOutput": 0.37,
+            "textInput_cacheRead": 0.003
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -84823,9 +85097,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.15,
-            "textOutput": 0.6,
-            "textInput_cacheRead": 0.015
+            "textInput": 0.6,
+            "textOutput": 2.4,
+            "textInput_cacheRead": 0.06
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -84909,9 +85183,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 1.25,
-            "textOutput": 4,
-            "textInput_cacheRead": 0.2
+            "textInput": 1.95,
+            "textOutput": 6.2,
+            "textInput_cacheRead": 0.312
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -98841,7 +99115,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -105263,7 +105537,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -106350,7 +106624,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -118869,6 +119143,47 @@
         },
         "contextWindow": 262144,
         "maxOutput": 32768,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.3,
+            "textOutput": 0.9,
+            "textInput_cacheRead": 0.06
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "inclusionAI/Ling-3.3-flash",
+        "name": "Ling 3.3 Flash",
+        "description": "Native multimodal hybrid-linear MoE model with 564B total and 25B active parameters for scientific reasoning, coding, document understanding, and agent workflows",
+        "type": "chat",
+        "family": "ling-flash",
+        "releasedAt": "2026-12-26",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "vision": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 262144,
         "modalities": {
           "input": [
             "text",
@@ -144925,7 +145240,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -184165,7 +184480,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -184828,9 +185143,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.8,
-            "textOutput": 2.4,
-            "textInput_cacheRead": 0.045
+            "textInput": 1.3,
+            "textOutput": 2.6,
+            "textInput_cacheRead": 0.1
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -185231,9 +185546,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.069,
-            "textOutput": 0.116,
-            "textInput_cacheRead": 0.034
+            "textInput": 0.098,
+            "textOutput": 0.164,
+            "textInput_cacheRead": 0.049
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -185709,9 +186024,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.25,
-            "textOutput": 1.1,
-            "textInput_cacheRead": 0.035
+            "textInput": 0.29,
+            "textOutput": 1.2,
+            "textInput_cacheRead": 0.039
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -186860,8 +187175,8 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.17,
-            "textOutput": 0.34
+            "textInput": 0.12,
+            "textOutput": 0.24
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -188485,9 +188800,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.55,
+            "textInput": 0.5625,
             "textOutput": 1.8,
-            "textInput_cacheRead": 0.1
+            "textInput_cacheRead": 0.105
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -189679,7 +189994,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -203953,7 +204268,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -203975,7 +204290,7 @@
           "basePricing": {
             "textInput": 1,
             "textOutput": 3,
-            "textInput_cacheRead": 0.036
+            "textInput_cacheRead": 0.0345
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -204017,7 +204332,7 @@
           "basePricing": {
             "textInput": 1.32,
             "textOutput": 3.96,
-            "textInput_cacheRead": 0.15
+            "textInput_cacheRead": 0.115
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -204060,9 +204375,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.3,
-            "textOutput": 1.2,
-            "textInput_cacheRead": 0.01
+            "textInput": 0.1,
+            "textOutput": 0.5,
+            "textInput_cacheRead": 0.0075
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -204142,9 +204457,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.15,
-            "textOutput": 0.46,
-            "textInput_cacheRead": 0.15
+            "textInput": 0.14,
+            "textOutput": 0.4,
+            "textInput_cacheRead": 0.14
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -204186,7 +204501,7 @@
           "basePricing": {
             "textInput": 0.15,
             "textOutput": 0.6,
-            "textInput_cacheRead": 0.018
+            "textInput_cacheRead": 0.0173
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -204229,7 +204544,7 @@
           "basePricing": {
             "textInput": 2,
             "textOutput": 10,
-            "textInput_cacheRead": 0.24
+            "textInput_cacheRead": 0.23
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -204269,9 +204584,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.8,
-            "textOutput": 3,
-            "textInput_cacheRead": 0.14
+            "textInput": 0.6,
+            "textOutput": 2.4,
+            "textInput_cacheRead": 0.138
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -204311,9 +204626,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.15,
-            "textOutput": 0.6,
-            "textInput_cacheRead": 0.1
+            "textInput": 0.07,
+            "textOutput": 0.3,
+            "textInput_cacheRead": 0.0575
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -204357,7 +204672,7 @@
           "basePricing": {
             "textInput": 0.06,
             "textOutput": 0.36,
-            "textInput_cacheRead": 0.0036
+            "textInput_cacheRead": 0.0035
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -204400,7 +204715,7 @@
           "basePricing": {
             "textInput": 0.15,
             "textOutput": 0.5,
-            "textInput_cacheRead": 0.05
+            "textInput_cacheRead": 0.0345
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -204443,7 +204758,7 @@
           "basePricing": {
             "textInput": 1.4,
             "textOutput": 4.4,
-            "textInput_cacheRead": 0.3
+            "textInput_cacheRead": 0.299
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -205112,7 +205427,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -208707,52 +209022,6 @@
         }
       },
       {
-        "id": "~moonshotai/kimi-latest:tee",
-        "name": "MoonshotAI: Kimi Latest (TEE)",
-        "description": "This model always redirects to the latest model in the Kimi family. This alias currently points to MoonshotAI: Kimi K3 (TEE) (`moonshotai/kimi-k3:tee`).",
-        "type": "chat",
-        "family": "kimi",
-        "releasedAt": "2026-04-27",
-        "openWeights": false,
-        "reasoningEffort": {
-          "enum": [
-            "none",
-            "low",
-            "high",
-            "max"
-          ]
-        },
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "attachment": true,
-          "temperature": true,
-          "structuredOutput": true,
-          "vision": true
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 65535,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "basePricing": {
-            "textInput": 2.3,
-            "textOutput": 12,
-            "textInput_cacheRead": 0.17411
-          },
-          "currency": "USD",
-          "unit": "millionTokens"
-        }
-      },
-      {
         "id": "~moonshotai/kimi-pro-latest",
         "name": "MoonshotAI: Kimi Pro Latest",
         "description": "This model always redirects to the latest model in the Kimi Pro family. This alias currently points to MoonshotAI: Kimi K3.1 Pro (`moonshotai/kimi-k3.1-pro`).",
@@ -208818,7 +209087,7 @@
           "toolCall": true,
           "reasoning": true,
           "attachment": true,
-          "temperature": false,
+          "temperature": true,
           "structuredOutput": true,
           "vision": true
         },
@@ -208836,9 +209105,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 4,
-            "textOutput": 20,
-            "textInput_cacheRead": 0.4
+            "textInput": 2.7,
+            "textOutput": 13.5,
+            "textInput_cacheRead": 0.27
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -209594,7 +209863,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -209636,7 +209905,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -209662,9 +209931,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.85,
-            "textOutput": 2.65,
-            "textInput_cacheRead": 0.028475
+            "textInput": 1.6,
+            "textOutput": 5.05,
+            "textInput_cacheRead": 0.0544
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -211696,6 +211965,48 @@
         }
       },
       {
+        "id": "deepseek/deepseek-v3.2:tee",
+        "name": "DeepSeek: DeepSeek V3.2 (TEE)",
+        "description": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. It introduces DeepSeek Sparse Attention (DSA), a fine-grained sparse attention mechanism...",
+        "type": "chat",
+        "family": "deepseek",
+        "releasedAt": "2025-12-01",
+        "knowledge": "2024-07",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "none",
+            "high"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true
+        },
+        "contextWindow": 163840,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 1.42,
+            "textOutput": 4.7,
+            "textInput_cacheRead": 0.2982
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
         "id": "deepseek/deepseek-v4-flash",
         "name": "DeepSeek V4 Flash",
         "description": "Fast DeepSeek model for efficient chat, coding help, and agent loops",
@@ -211851,7 +212162,7 @@
           "structuredOutput": true
         },
         "contextWindow": 1048576,
-        "maxOutput": 384000,
+        "maxOutput": 393216,
         "modalities": {
           "input": [
             "text"
@@ -212117,7 +212428,7 @@
           "toolCall": true,
           "reasoning": true,
           "attachment": true,
-          "temperature": true,
+          "temperature": false,
           "structuredOutput": true,
           "vision": true
         },
@@ -212134,9 +212445,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.21,
-            "textOutput": 1.1,
-            "textInput_cacheRead": 0.0021
+            "textInput": 0.3,
+            "textOutput": 1.2,
+            "textInput_cacheRead": 0.006
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -214059,7 +214370,8 @@
         "pricing": {
           "basePricing": {
             "textInput": 0.08,
-            "textOutput": 0.16
+            "textOutput": 0.45,
+            "textInput_cacheRead": 0.04
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -214230,8 +214542,7 @@
         "pricing": {
           "basePricing": {
             "textInput": 0.14,
-            "textOutput": 0.4,
-            "textInput_cacheRead": 0.034
+            "textOutput": 0.4
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -214274,9 +214585,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.096,
-            "textOutput": 0.296,
-            "textInput_cacheRead": 0.05664
+            "textInput": 0.095,
+            "textOutput": 0.29,
+            "textInput_cacheRead": 0.05605
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -215901,6 +216212,54 @@
         }
       },
       {
+        "id": "meta/muse-glimmer-1.5:tee",
+        "name": "Meta: Muse Glimmer 1.5 (TEE)",
+        "description": "Muse Glimmer 1.5 is a 30B dense, open-weight multimodal model from Meta Superintelligence Labs, built for agentic and coding workflows that run locally on a single consumer GPU. Compared with...",
+        "type": "chat",
+        "family": "muse-glimmer",
+        "releasedAt": "2026-12-18",
+        "knowledge": "2026-02-28",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.3,
+            "textOutput": 1.2,
+            "textInput_cacheRead": 0.039
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
         "id": "meta/muse-glimmer-30b",
         "name": "Muse Glimmer 30B",
         "description": "Muse Glimmer 30B is a dense, open-weight multimodal model from Meta Superintelligence Labs, distilled from Muse Spark and optimized for autonomous agents on consumer hardware. It is suited for long-horizon...",
@@ -216958,6 +217317,42 @@
         }
       },
       {
+        "id": "mistralai/mistral-nemo:tee",
+        "name": "Mistral: Mistral Nemo (TEE)",
+        "description": "A 12B parameter model with a 128k token context length built by Mistral in collaboration with NVIDIA. The model is multilingual, supporting English, French, German, Spanish, Italian, Portuguese, Chinese, Japanese,...",
+        "type": "chat",
+        "family": "mistral-nemo",
+        "releasedAt": "2024-07-18",
+        "knowledge": "2024-07",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true
+        },
+        "contextWindow": 131072,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.03,
+            "textOutput": 0.03,
+            "textInput_cacheRead": 0.015
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
         "id": "mistralai/mistral-small",
         "name": "Mistral: Mistral Small",
         "description": "Mistral Small currently runs Mistral Small 4, a multimodal model combining instruction following, reasoning, and coding with a 262,144-token context window.",
@@ -217481,52 +217876,6 @@
         }
       },
       {
-        "id": "moonshotai/kimi-k3:tee",
-        "name": "MoonshotAI: Kimi K3 (TEE)",
-        "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
-        "type": "chat",
-        "family": "kimi",
-        "releasedAt": "2026-07-16",
-        "openWeights": true,
-        "reasoningEffort": {
-          "enum": [
-            "none",
-            "low",
-            "high",
-            "max"
-          ]
-        },
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "attachment": true,
-          "temperature": true,
-          "structuredOutput": true,
-          "vision": true
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 65535,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "basePricing": {
-            "textInput": 2.3,
-            "textOutput": 12,
-            "textInput_cacheRead": 0.17411
-          },
-          "currency": "USD",
-          "unit": "millionTokens"
-        }
-      },
-      {
         "id": "moonshotai/kimi-k3.1-pro",
         "name": "MoonshotAI: Kimi K3.1 Pro",
         "description": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model and a post-trained successor to Kimi K3, with a 1M-token context window. It is built for long-horizon coding, 3D...",
@@ -217637,7 +217986,7 @@
           "toolCall": true,
           "reasoning": true,
           "attachment": true,
-          "temperature": false,
+          "temperature": true,
           "structuredOutput": true,
           "vision": true
         },
@@ -217655,9 +218004,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 4,
-            "textOutput": 20,
-            "textInput_cacheRead": 0.4
+            "textInput": 2.7,
+            "textOutput": 13.5,
+            "textInput_cacheRead": 0.27
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -221766,6 +222115,49 @@
         }
       },
       {
+        "id": "openai/gpt-oss-120b:tee",
+        "name": "OpenAI: gpt-oss-120b (TEE)",
+        "description": "gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases. It activates 5.1B parameters per forward pass and is optimized...",
+        "type": "chat",
+        "family": "gpt-oss",
+        "releasedAt": "2025-08-05",
+        "knowledge": "2024-06",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true
+        },
+        "contextWindow": 131072,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.12,
+            "textOutput": 0.5,
+            "textInput_cacheRead": 0.042
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
         "id": "openai/gpt-oss-20b",
         "name": "GPT OSS 20B",
         "description": "Open-weight GPT model for self-hosted reasoning and instruction-following workloads",
@@ -223156,6 +223548,41 @@
         }
       },
       {
+        "id": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+        "name": "Qwen: Qwen3 30B A3B Instruct 2507 (TEE)",
+        "description": "Qwen3-30B-A3B-Instruct-2507 is a 30.5B-parameter mixture-of-experts language model from Qwen, with 3.3B active parameters per inference. It operates in non-thinking mode and is designed for high-quality instruction following, multilingual understanding, and...",
+        "type": "chat",
+        "family": "qwen",
+        "releasedAt": "2025-07-28",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.1,
+            "textOutput": 0.32,
+            "textInput_cacheRead": 0.05
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
         "id": "qwen/qwen3-32b",
         "name": "Qwen3 32B",
         "description": "Qwen instruction model for multilingual chat, reasoning, and tool use",
@@ -223336,6 +223763,41 @@
         }
       },
       {
+        "id": "qwen/qwen3-coder-next:tee",
+        "name": "Qwen: Qwen3 Coder Next (TEE)",
+        "description": "Qwen3-Coder-Next is an open-weight causal language model optimized for coding agents and local development workflows. It uses a sparse MoE design with 80B total parameters and only 3B activated per...",
+        "type": "chat",
+        "family": "qwen-coder",
+        "releasedAt": "2026-02-03",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.11,
+            "textOutput": 0.8,
+            "textInput_cacheRead": 0.0495
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
         "id": "qwen/qwen3-next-80b-a3b-instruct",
         "name": "Qwen3-Next 80B-A3B Instruct",
         "description": "Qwen instruction model for multilingual chat, reasoning, and tool use",
@@ -223437,6 +223899,43 @@
           "basePricing": {
             "textInput": 0.15,
             "textOutput": 0.6
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "qwen/qwen3-vl-30b-a3b-instruct:tee",
+        "name": "Qwen: Qwen3 VL 30B A3B Instruct (TEE)",
+        "description": "Qwen3-VL-30B-A3B-Instruct is a multimodal model that unifies strong text generation with visual understanding for images and videos. Its Instruct variant optimizes instruction-following for general multimodal tasks. It excels in perception...",
+        "type": "chat",
+        "family": "qwen-vl",
+        "releasedAt": "2025-10-04",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 16384,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.17,
+            "textOutput": 0.65,
+            "textInput_cacheRead": 0.085
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -226245,8 +226744,8 @@
           "structuredOutput": true,
           "vision": true
         },
-        "contextWindow": 1024000,
-        "maxOutput": 64000,
+        "contextWindow": 1048576,
+        "maxOutput": 131072,
         "modalities": {
           "input": [
             "text",
@@ -226258,9 +226757,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.07,
-            "textOutput": 0.281,
-            "textInput_cacheRead": 0.003
+            "textInput": 0.056,
+            "textOutput": 0.2248,
+            "textInput_cacheRead": 0.0024
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -226301,9 +226800,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.15,
-            "textOutput": 0.6,
-            "textInput_cacheRead": 0.015
+            "textInput": 0.6,
+            "textOutput": 2.4,
+            "textInput_cacheRead": 0.06
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -228146,9 +228645,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 1.25,
-            "textOutput": 4,
-            "textInput_cacheRead": 0.2
+            "textInput": 1.95,
+            "textOutput": 6.2,
+            "textInput_cacheRead": 0.312
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -228879,7 +229378,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -235824,7 +236323,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -248365,7 +248864,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -256733,7 +257232,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -259097,7 +259596,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -261601,7 +262100,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -265555,7 +266054,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -277843,6 +278342,50 @@
           "currency": "USD",
           "unit": "millionTokens"
         }
+      },
+      {
+        "id": "z-ai/glm-5.4",
+        "name": "GLM-5.4",
+        "description": "Multimodal GLM flagship model for coding, agents, and complex project delivery",
+        "type": "chat",
+        "family": "glm",
+        "releasedAt": "2026-11-23",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 131072,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 1.4,
+            "textOutput": 4.4,
+            "textInput_cacheRead": 0.3
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
       }
     ],
     "lynkr": [
@@ -278579,7 +279122,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "deprecated": true,
         "reasoningEffort": {
@@ -279085,7 +279628,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -295810,50 +296353,6 @@
     ],
     "modelscope": [
       {
-        "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
-        "name": "DeepSeek V4 Pro 0813",
-        "description": "DeepSeek V4 Pro snapshot with million-token context and support for thinking and non-thinking modes",
-        "type": "chat",
-        "family": "deepseek-pro",
-        "releasedAt": "2026-08-13",
-        "openWeights": true,
-        "reasoningEffort": {
-          "enum": [
-            "low",
-            "high",
-            "max"
-          ]
-        },
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "attachment": false,
-          "temperature": true,
-          "structuredOutput": true,
-          "interleaved": {
-            "field": "reasoning_content"
-          }
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 384000,
-        "modalities": {
-          "input": [
-            "text"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "basePricing": {
-            "textInput": 0,
-            "textOutput": 0
-          },
-          "currency": "USD",
-          "unit": "millionTokens"
-        }
-      },
-      {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
         "name": "DeepSeek V4.1 Flash 1017",
         "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
@@ -295880,8 +296379,8 @@
           },
           "vision": true
         },
-        "contextWindow": 1000000,
-        "maxOutput": 384000,
+        "contextWindow": 1048576,
+        "maxOutput": 393216,
         "modalities": {
           "input": [
             "text",
@@ -295927,8 +296426,8 @@
           },
           "vision": true
         },
-        "contextWindow": 1000000,
-        "maxOutput": 384000,
+        "contextWindow": 1048576,
+        "maxOutput": 393216,
         "modalities": {
           "input": [
             "text",
@@ -295977,166 +296476,6 @@
         "contextWindow": 131072
       },
       {
-        "id": "Qwen/Qwen3.5-122B-A10B",
-        "name": "Qwen3.5 122B-A10B",
-        "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
-        "type": "chat",
-        "family": "qwen",
-        "releasedAt": "2026-02-23",
-        "openWeights": true,
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "attachment": true,
-          "temperature": true,
-          "structuredOutput": true,
-          "interleaved": {
-            "field": "reasoning_content"
-          },
-          "vision": true
-        },
-        "contextWindow": 262144,
-        "maxOutput": 65536,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "basePricing": {
-            "textInput": 0,
-            "textOutput": 0
-          },
-          "currency": "USD",
-          "unit": "millionTokens"
-        }
-      },
-      {
-        "id": "Qwen/Qwen3.5-27B",
-        "name": "Qwen3.5 27B",
-        "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
-        "type": "chat",
-        "family": "qwen",
-        "releasedAt": "2026-02-23",
-        "openWeights": true,
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "attachment": true,
-          "temperature": true,
-          "structuredOutput": true,
-          "interleaved": {
-            "field": "reasoning_content"
-          },
-          "vision": true
-        },
-        "contextWindow": 262144,
-        "maxOutput": 65536,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "basePricing": {
-            "textInput": 0,
-            "textOutput": 0
-          },
-          "currency": "USD",
-          "unit": "millionTokens"
-        }
-      },
-      {
-        "id": "Qwen/Qwen3.5-35B-A3B",
-        "name": "Qwen3.5 35B-A3B",
-        "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
-        "type": "chat",
-        "family": "qwen",
-        "releasedAt": "2026-02-23",
-        "openWeights": true,
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "attachment": true,
-          "temperature": true,
-          "structuredOutput": true,
-          "interleaved": {
-            "field": "reasoning_content"
-          },
-          "vision": true
-        },
-        "contextWindow": 262144,
-        "maxOutput": 65536,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "basePricing": {
-            "textInput": 0,
-            "textOutput": 0
-          },
-          "currency": "USD",
-          "unit": "millionTokens"
-        }
-      },
-      {
-        "id": "Qwen/Qwen3.5-397B-A17B",
-        "name": "Qwen3.5 397B-A17B",
-        "description": "Large open Qwen multimodal MoE for visual agents and long technical tasks",
-        "type": "chat",
-        "family": "qwen",
-        "releasedAt": "2026-02-15",
-        "openWeights": true,
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "attachment": true,
-          "temperature": true,
-          "structuredOutput": true,
-          "interleaved": {
-            "field": "reasoning_content"
-          },
-          "vision": true
-        },
-        "contextWindow": 262144,
-        "maxOutput": 65536,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "basePricing": {
-            "textInput": 0,
-            "textOutput": 0
-          },
-          "currency": "USD",
-          "unit": "millionTokens"
-        }
-      },
-      {
         "id": "Qwen/Qwen3.8-27B",
         "name": "Qwen3.8 27B",
         "description": "Dense 27B vision-language model for coding, agent tasks, and image and video understanding",
@@ -296162,7 +296501,7 @@
           },
           "vision": true
         },
-        "contextWindow": 262144,
+        "contextWindow": 1000000,
         "maxOutput": 131072,
         "modalities": {
           "input": [
@@ -296209,7 +296548,7 @@
           },
           "vision": true
         },
-        "contextWindow": 262144,
+        "contextWindow": 1000000,
         "maxOutput": 131072,
         "modalities": {
           "input": [
@@ -296256,56 +296595,13 @@
           },
           "vision": true
         },
-        "contextWindow": 1048576,
+        "contextWindow": 1000000,
         "maxOutput": 262144,
         "modalities": {
           "input": [
             "text",
             "image",
             "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "basePricing": {
-            "textInput": 0,
-            "textOutput": 0
-          },
-          "currency": "USD",
-          "unit": "millionTokens"
-        }
-      },
-      {
-        "id": "ZhipuAI/GLM-5.2",
-        "name": "GLM-5.2",
-        "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
-        "type": "chat",
-        "family": "glm",
-        "releasedAt": "2026-06-16",
-        "openWeights": true,
-        "reasoningEffort": {
-          "enum": [
-            "high",
-            "max"
-          ]
-        },
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "attachment": false,
-          "temperature": true,
-          "structuredOutput": true,
-          "interleaved": {
-            "field": "reasoning_content"
-          }
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 131072,
-        "modalities": {
-          "input": [
-            "text"
           ],
           "output": [
             "text"
@@ -297936,7 +298232,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -298481,6 +298777,7 @@
         "family": "molmo",
         "releasedAt": "2026-11-24",
         "openWeights": true,
+        "deprecated": true,
         "abilities": {
           "toolCall": false,
           "reasoning": false,
@@ -298804,6 +299101,7 @@
         "family": "qwen",
         "releasedAt": "2026-12-04",
         "openWeights": true,
+        "deprecated": true,
         "reasoningEffort": {
           "enum": [
             "none",
@@ -298902,6 +299200,7 @@
         "family": "mechvl",
         "releasedAt": "2026-06-25",
         "openWeights": true,
+        "deprecated": true,
         "abilities": {
           "toolCall": false,
           "reasoning": false,
@@ -299037,6 +299336,7 @@
         "family": "molmo",
         "releasedAt": "2026-11-24",
         "openWeights": true,
+        "deprecated": true,
         "abilities": {
           "toolCall": false,
           "reasoning": false,
@@ -299204,9 +299504,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.25,
-            "textOutput": 1,
-            "textInput_cacheRead": 0.005
+            "textInput": 0.3,
+            "textOutput": 1.2,
+            "textInput_cacheRead": 0.01
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -299360,6 +299660,7 @@
         "family": "qwen",
         "releasedAt": "2026-12-04",
         "openWeights": true,
+        "deprecated": true,
         "reasoningEffort": {
           "enum": [
             "none",
@@ -299458,6 +299759,7 @@
         "family": "mechvl",
         "releasedAt": "2026-06-25",
         "openWeights": true,
+        "deprecated": true,
         "abilities": {
           "toolCall": false,
           "reasoning": false,
@@ -300672,7 +300974,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -309271,9 +309573,10 @@
       {
         "id": "inclusionai/ling-3.3-flash",
         "name": "Ling 3.3 Flash",
-        "description": "Ling 3.3 Flash is inclusionAI's hybrid reasoning model for long-context conversations, coding, and agent workflows. It accepts text and images across a shared 262,144-token context window. Thinking is enabled by default and can be turned off in settings.",
+        "description": "Native multimodal hybrid-linear MoE model with 564B total and 25B active parameters for scientific reasoning, coding, document understanding, and agent workflows",
         "type": "chat",
-        "releasedAt": "2026-12-25",
+        "family": "ling-flash",
+        "releasedAt": "2026-12-26",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -309287,6 +309590,7 @@
           "toolCall": true,
           "reasoning": true,
           "attachment": true,
+          "temperature": true,
           "structuredOutput": true,
           "vision": true
         },
@@ -310801,6 +311105,94 @@
             "textInput": 0.493,
             "textOutput": 0.493,
             "textInput_cacheRead": 0.2465
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "mindlab/macaron-v1.1-venti-max",
+        "name": "Macaron V1.1 Venti Max",
+        "description": "Macaron V1.1 Venti Max is MindLab's flagship multimodal reasoning model for coding, analysis, and tool-based workflows. It accepts text and image input and returns text, with always-on reasoning, tool calling, and structured JSON output. Choose low, medium, high, xhigh, or max reasoning effort (max by default). It supports a 1,048,576-token context window and up to 131,072 output tokens.",
+        "type": "chat",
+        "releasedAt": "2026-12-26",
+        "openWeights": false,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 131072,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 4,
+            "textOutput": 20,
+            "textInput_cacheRead": 0.2
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "mindlab/macaron-v1.1-venti-ultra",
+        "name": "Macaron V1.1 Venti Ultra",
+        "description": "Macaron V1.1 Venti Ultra is MindLab's flagship multimodal reasoning model for complex coding, analysis, and tool-based workflows. It accepts text and image input and returns text, with always-on reasoning, tool calling, and structured JSON output. Choose low, medium, high, xhigh, or max reasoning effort (max by default). It supports a 1,048,576-token context window and up to 131,072 output tokens.",
+        "type": "chat",
+        "releasedAt": "2026-12-26",
+        "openWeights": false,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 131072,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 4,
+            "textOutput": 20,
+            "textInput_cacheRead": 0.2
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -313089,8 +313481,51 @@
         "pricing": {
           "basePricing": {
             "textInput": 0.15,
-            "textOutput": 0.5,
+            "textOutput": 0.47,
             "textInput_cacheRead": 0.02
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "obliteratus/glm-5.4-obliterated",
+        "name": "Obliteratus GLM 5.4 Obliterated",
+        "description": "Obliteratus GLM 5.4 Obliterated (OBLITERATUS/GLM-5.4-OBLITERATED, FP8) is an abliterated variant of Z.ai's GLM 5.4 with a 262,144-token context window and up to 131,072 output tokens. It supports text and inline image vision (up to 2 images), always-on reasoning with low, high, or max effort, tool calling, parallel tool calls, JSON object output, and prompt caching. Separate checkpoint from z-ai/glm-5.4-abliterated.",
+        "type": "chat",
+        "family": "glm",
+        "releasedAt": "2026-12-26",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "structuredOutput": false,
+          "vision": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 131072,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 1.2,
+            "textOutput": 2.2,
+            "textInput_cacheRead": 0.16
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -320477,7 +320912,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -320902,6 +321337,52 @@
         }
       },
       {
+        "id": "TEE/hy4.1-flash",
+        "name": "Tencent Hy4.1 Flash TEE",
+        "description": "Tencent's updated 220B-parameter (12B active) multimodal MoE model in the Hy flash line, with scaled-up post-training for knowledge work, frontend development, and computer use, image understanding, and a 1M-token context window.",
+        "type": "chat",
+        "family": "hy-flash",
+        "releasedAt": "2026-12-24",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.15,
+            "textOutput": 0.6,
+            "textInput_cacheRead": 0.015
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
         "id": "TEE/inkling-2-small",
         "name": "Inkling 2 Small TEE",
         "description": "Multimodal MoE reasoning model (594B total, 17B active) for agentic coding, vision, and knowledge work",
@@ -321118,6 +321599,112 @@
         }
       },
       {
+        "id": "TEE/mistral-nemo-instruct-2407",
+        "name": "Mistral Nemo Instruct 2407 TEE",
+        "description": "Mistral Nemo Instruct 2407 (12B, FP4) running inside a hardware confidential-compute enclave (TEE) with a 131,072-token context window. It is a text-only instruct model supporting tool calls, parallel tool calls, structured output, and prompt caching. Requests require verified hardware attestation and an approved enclave measurement.",
+        "type": "chat",
+        "family": "mistral-nemo",
+        "releasedAt": "2026-12-26",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": false,
+          "structuredOutput": true
+        },
+        "contextWindow": 131072,
+        "maxOutput": 131072,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.03,
+            "textOutput": 0.03,
+            "textInput_cacheRead": 0.015
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "TEE/qwen3-coder-next",
+        "name": "Qwen3 Coder Next TEE",
+        "description": "Open-weight Qwen coding model for agents, repository edits, and multi-turn tool use",
+        "type": "chat",
+        "family": "qwen-coder",
+        "releasedAt": "2026-02-03",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": false,
+          "temperature": true,
+          "structuredOutput": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.11,
+            "textOutput": 0.8,
+            "textInput_cacheRead": 0.0495
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "TEE/qwen3-vl-30b-a3b-instruct",
+        "name": "Qwen3 VL 30B A3B Instruct TEE",
+        "description": "Open vision-language MoE model for image and video understanding, documents, and visual agents",
+        "type": "chat",
+        "family": "qwen-vl",
+        "releasedAt": "2025-10-04",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.17,
+            "textOutput": 0.65,
+            "textInput_cacheRead": 0.085
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
         "id": "TEE/qwen3.6-27b",
         "name": "Qwen3.6 27B TEE",
         "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
@@ -321254,9 +321841,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.06,
-            "textOutput": 1.5,
-            "textInput_cacheRead": 0.03
+            "textInput": 0.1,
+            "textOutput": 2,
+            "textInput_cacheRead": 0.05
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -321340,9 +321927,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.066,
-            "textOutput": 0.26,
-            "textInput_cacheRead": 0.029
+            "textInput": 0.14,
+            "textOutput": 0.58,
+            "textInput_cacheRead": 0.035
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -321699,6 +322286,50 @@
             "textInput": 0.06,
             "textOutput": 0.24,
             "textInput_cacheRead": 0.006
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "uncensoredlabs/muse-glimmer-1.5-abliterated",
+        "name": "Muse Glimmer 1.5 Abliterated",
+        "description": "A variant of Meta Muse Glimmer 1.5 tuned to reduce refusals. It reads text and images, calls tools, and supports low, medium, high, or max reasoning effort.",
+        "type": "chat",
+        "family": "muse-glimmer",
+        "releasedAt": "2026-12-26",
+        "openWeights": false,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "structuredOutput": false,
+          "vision": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.04,
+            "textOutput": 0.16,
+            "textInput_cacheRead": 0.004
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -324177,6 +324808,51 @@
             "textInput": 1,
             "textOutput": 2,
             "textInput_cacheRead": 0.156
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "z-ai/glm-5.4-uncensored:free",
+        "name": "GLM 5.4 Uncensored (Free)",
+        "description": "An uncensored variant of Z.ai's GLM 5.4, free for a limited time. The promotion is expected to last about a day from December 26. Offers a 1,048,576-token context window, up to 131,072 output tokens, image input, always-on reasoning with low to max effort, tool calling, parallel tools, structured output, and prompt caching. Requests pin the :free version and automatically stop if free pricing ends. Does not support zero data retention, EU routing, or Private Mode.",
+        "type": "chat",
+        "family": "glm",
+        "releasedAt": "2026-12-26",
+        "openWeights": false,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 131072,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0,
+            "textOutput": 0,
+            "textInput_cacheRead": 0
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -337543,7 +338219,7 @@
           },
           "vision": true
         },
-        "contextWindow": 524288,
+        "contextWindow": 1048576,
         "maxOutput": 32768,
         "modalities": {
           "input": [
@@ -337591,7 +338267,7 @@
           },
           "vision": true
         },
-        "contextWindow": 524288,
+        "contextWindow": 1048576,
         "maxOutput": 32768,
         "modalities": {
           "input": [
@@ -337639,7 +338315,7 @@
           },
           "vision": true
         },
-        "contextWindow": 524288,
+        "contextWindow": 1048576,
         "maxOutput": 32768,
         "modalities": {
           "input": [
@@ -338065,9 +338741,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 1.521,
-            "textOutput": 3.042,
-            "textInput_cacheRead": 0.117
+            "textInput": 1.69,
+            "textOutput": 3.38,
+            "textInput_cacheRead": 0.13
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338147,8 +338823,8 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.117,
-            "textOutput": 0.3744
+            "textInput": 0.13,
+            "textOutput": 0.416
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338272,9 +338948,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 5.85,
-            "textOutput": 35.1,
-            "textInput_cacheRead": 0.585
+            "textInput": 6.5,
+            "textOutput": 39,
+            "textInput_cacheRead": 0.65
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338355,8 +339031,8 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.351,
-            "textOutput": 1.17
+            "textInput": 0.39,
+            "textOutput": 1.3
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338399,9 +339075,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.234,
-            "textOutput": 1.638,
-            "textInput_cacheRead": 0.0468
+            "textInput": 0.26,
+            "textOutput": 1.82,
+            "textInput_cacheRead": 0.195
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338444,9 +339120,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 2.34,
-            "textOutput": 7.02,
-            "textInput_cacheRead": 0.585
+            "textInput": 2.6,
+            "textOutput": 7.8,
+            "textInput_cacheRead": 0.65
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338485,9 +339161,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.702,
-            "textOutput": 1.287,
-            "textInput_cacheRead": 0.234
+            "textInput": 0.78,
+            "textOutput": 1.43,
+            "textInput_cacheRead": 0.26
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -338530,8 +339206,8 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.0845,
-            "textOutput": 0.312
+            "textInput": 0.07605,
+            "textOutput": 0.3055
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -344776,7 +345452,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -350955,7 +351631,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -363679,59 +364355,6 @@
         }
       },
       {
-        "id": "~moonshotai/kimi-latest:tee",
-        "name": "MoonshotAI: Kimi Latest (TEE)",
-        "description": "This model always redirects to the latest model in the Kimi family.",
-        "type": "chat",
-        "family": "kimi",
-        "releasedAt": "2026-04-27",
-        "knowledge": null,
-        "openWeights": false,
-        "reasoningEffort": {
-          "enum": [
-            "none",
-            "low",
-            "high",
-            "max"
-          ]
-        },
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "vision": true,
-          "structuredOutput": true,
-          "search": false,
-          "imageOutput": false,
-          "video": true,
-          "attachment": false,
-          "temperature": true,
-          "interleaved": {
-            "field": "reasoning_details"
-          }
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 65535,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "currency": "USD",
-          "unit": "millionTokens",
-          "basePricing": {
-            "textInput": 2.3,
-            "textOutput": 12,
-            "textInput_cacheRead": 0.17411
-          }
-        }
-      },
-      {
         "id": "~moonshotai/kimi-pro-latest",
         "name": "MoonshotAI: Kimi Pro Latest",
         "description": "This model always redirects to the latest model in the Kimi Pro family.",
@@ -363810,7 +364433,7 @@
           "temperature": false
         },
         "contextWindow": 1048576,
-        "maxOutput": 943718,
+        "maxOutput": 65535,
         "modalities": {
           "input": [
             "text",
@@ -363825,9 +364448,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 4,
-            "textOutput": 20,
-            "textInput_cacheRead": 0.4
+            "textInput": 2.7,
+            "textOutput": 13.5,
+            "textInput_cacheRead": 0.27
           }
         }
       },
@@ -364709,7 +365332,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -364787,7 +365410,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -364814,9 +365437,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.85,
-            "textOutput": 2.65,
-            "textInput_cacheRead": 0.028475
+            "textInput": 1.6,
+            "textOutput": 5.05,
+            "textInput_cacheRead": 0.0544
           }
         }
       },
@@ -367529,6 +368152,46 @@
         }
       },
       {
+        "id": "deepseek/deepseek-v3.2:tee",
+        "name": "DeepSeek: DeepSeek V3.2 (TEE)",
+        "description": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. It introduces DeepSeek Sparse Attention (DSA), a fine-grained sparse attention mechanism...",
+        "type": "chat",
+        "family": "deepseek",
+        "releasedAt": "2025-12-01",
+        "knowledge": "2024-07",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "vision": false,
+          "structuredOutput": true,
+          "search": false,
+          "imageOutput": false,
+          "video": false,
+          "attachment": false,
+          "temperature": true
+        },
+        "contextWindow": 163840,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "currency": "USD",
+          "unit": "millionTokens",
+          "basePricing": {
+            "textInput": 1.42,
+            "textOutput": 4.7,
+            "textInput_cacheRead": 0.2982
+          }
+        }
+      },
+      {
         "id": "deepseek/deepseek-v4-flash",
         "name": "DeepSeek: DeepSeek V4 Flash 0423",
         "description": "DeepSeek V4 Flash is an efficiency-optimized Mixture-of-Experts model from DeepSeek with 284B total parameters and 13B activated parameters, supporting a 1M-token context window. It is designed for fast inference and...",
@@ -367903,9 +368566,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.045,
-            "textOutput": 0.25,
-            "textInput_cacheRead": 0.0025
+            "textInput": 0.04,
+            "textOutput": 0.3,
+            "textInput_cacheRead": 0.0111
           }
         }
       },
@@ -367977,7 +368640,7 @@
           "temperature": false
         },
         "contextWindow": 1048576,
-        "maxOutput": 65536,
+        "maxOutput": 943718,
         "modalities": {
           "input": [
             "text",
@@ -367991,9 +368654,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.21,
-            "textOutput": 1.1,
-            "textInput_cacheRead": 0.0021
+            "textInput": 0.3,
+            "textOutput": 1.2,
+            "textInput_cacheRead": 0.006
           }
         }
       },
@@ -368078,8 +368741,8 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.026,
-            "textOutput": 0.151,
+            "textInput": 0.02,
+            "textOutput": 0.119,
             "textInput_cacheRead": 0.001
           }
         },
@@ -370393,7 +371056,7 @@
           "temperature": true
         },
         "contextWindow": 131072,
-        "maxOutput": 16384,
+        "maxOutput": 117964,
         "modalities": {
           "input": [
             "text",
@@ -370408,7 +371071,8 @@
           "unit": "millionTokens",
           "basePricing": {
             "textInput": 0.08,
-            "textOutput": 0.16
+            "textOutput": 0.45,
+            "textInput_cacheRead": 0.04
           }
         }
       },
@@ -370681,7 +371345,7 @@
           "temperature": true
         },
         "contextWindow": 262144,
-        "maxOutput": 235929,
+        "maxOutput": 65536,
         "modalities": {
           "input": [
             "image",
@@ -370696,9 +371360,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.096,
-            "textOutput": 0.296,
-            "textInput_cacheRead": 0.05664
+            "textInput": 0.095,
+            "textOutput": 0.29,
+            "textInput_cacheRead": 0.05605
           }
         }
       },
@@ -371768,7 +372432,57 @@
           "temperature": true
         },
         "contextWindow": 1048576,
-        "maxOutput": 943718,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "currency": "USD",
+          "unit": "millionTokens",
+          "basePricing": {
+            "textInput": 0.29,
+            "textOutput": 1.2,
+            "textInput_cacheRead": 0.039
+          }
+        }
+      },
+      {
+        "id": "meta/muse-glimmer-1.5:tee",
+        "name": "Meta: Muse Glimmer 1.5 (TEE)",
+        "description": "Muse Glimmer 1.5 is a 30B dense, open-weight multimodal model from Meta Superintelligence Labs, built for agentic and coding workflows that run locally on a single consumer GPU. Compared with...",
+        "type": "chat",
+        "family": "muse-glimmer",
+        "releasedAt": "2026-12-18",
+        "knowledge": "2026-02-28",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "vision": true,
+          "structuredOutput": true,
+          "search": false,
+          "imageOutput": false,
+          "video": true,
+          "attachment": false,
+          "temperature": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 65536,
         "modalities": {
           "input": [
             "text",
@@ -371785,7 +372499,7 @@
           "basePricing": {
             "textInput": 0.3,
             "textOutput": 1.2,
-            "textInput_cacheRead": 0.04
+            "textInput_cacheRead": 0.039
           }
         }
       },
@@ -372063,7 +372777,7 @@
           "temperature": false
         },
         "contextWindow": 1048576,
-        "maxOutput": 262144,
+        "maxOutput": 943718,
         "modalities": {
           "input": [
             "text",
@@ -372822,8 +373536,7 @@
           "unit": "millionTokens",
           "basePricing": {
             "textInput": 0.5,
-            "textOutput": 1.5,
-            "textInput_cacheRead": 0.05
+            "textOutput": 1.5
           }
         }
       },
@@ -373037,6 +373750,46 @@
           "basePricing": {
             "textInput": 0.029,
             "textOutput": 0.03
+          }
+        }
+      },
+      {
+        "id": "mistralai/mistral-nemo:tee",
+        "name": "Mistral: Mistral Nemo (TEE)",
+        "description": "A 12B parameter model with a 128k token context length built by Mistral in collaboration with NVIDIA. The model is multilingual, supporting English, French, German, Spanish, Italian, Portuguese, Chinese, Japanese,...",
+        "type": "chat",
+        "family": "mistral-nemo",
+        "releasedAt": "2024-07-19",
+        "knowledge": "2024-07",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "vision": false,
+          "structuredOutput": true,
+          "search": false,
+          "imageOutput": false,
+          "video": false,
+          "attachment": false,
+          "temperature": true
+        },
+        "contextWindow": 131072,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "currency": "USD",
+          "unit": "millionTokens",
+          "basePricing": {
+            "textInput": 0.03,
+            "textOutput": 0.03,
+            "textInput_cacheRead": 0.015
           }
         }
       },
@@ -373548,59 +374301,6 @@
         "type": "chat"
       },
       {
-        "id": "moonshotai/kimi-k3:tee",
-        "name": "MoonshotAI: Kimi K3 (TEE)",
-        "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
-        "type": "chat",
-        "family": "kimi",
-        "releasedAt": "2026-07-16",
-        "knowledge": null,
-        "openWeights": true,
-        "reasoningEffort": {
-          "enum": [
-            "none",
-            "low",
-            "high",
-            "max"
-          ]
-        },
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "vision": true,
-          "structuredOutput": true,
-          "search": false,
-          "imageOutput": false,
-          "video": true,
-          "attachment": false,
-          "temperature": true,
-          "interleaved": {
-            "field": "reasoning_details"
-          }
-        },
-        "contextWindow": 1048576,
-        "maxOutput": 65535,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "video"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "currency": "USD",
-          "unit": "millionTokens",
-          "basePricing": {
-            "textInput": 2.3,
-            "textOutput": 12,
-            "textInput_cacheRead": 0.17411
-          }
-        }
-      },
-      {
         "id": "moonshotai/kimi-k3.1-pro",
         "name": "MoonshotAI: Kimi K3.1 Pro",
         "description": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model and a post-trained successor to Kimi K3, with a 1M-token context window. It is built for long-horizon coding, 3D...",
@@ -373719,7 +374419,7 @@
           "temperature": false
         },
         "contextWindow": 1048576,
-        "maxOutput": 943718,
+        "maxOutput": 65535,
         "modalities": {
           "input": [
             "text",
@@ -373734,9 +374434,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 4,
-            "textOutput": 20,
-            "textInput_cacheRead": 0.4
+            "textInput": 2.7,
+            "textOutput": 13.5,
+            "textInput_cacheRead": 0.27
           }
         }
       },
@@ -378452,6 +379152,53 @@
         "type": "chat"
       },
       {
+        "id": "openai/gpt-oss-120b:tee",
+        "name": "OpenAI: gpt-oss-120b (TEE)",
+        "description": "gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases. It activates 5.1B parameters per forward pass and is optimized...",
+        "type": "chat",
+        "family": "gpt-oss",
+        "releasedAt": "2025-08-05",
+        "knowledge": "2024-06",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "vision": false,
+          "structuredOutput": true,
+          "search": false,
+          "imageOutput": false,
+          "video": false,
+          "attachment": false,
+          "temperature": true
+        },
+        "contextWindow": 131072,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "currency": "USD",
+          "unit": "millionTokens",
+          "basePricing": {
+            "textInput": 0.12,
+            "textOutput": 0.5,
+            "textInput_cacheRead": 0.042
+          }
+        }
+      },
+      {
         "id": "openai/gpt-oss-20b",
         "name": "OpenAI: gpt-oss-20b",
         "description": "gpt-oss-20b is an open-weight 21B parameter model released by OpenAI under the Apache 2.0 license. It uses a Mixture-of-Experts (MoE) architecture with 3.6B active parameters per forward pass, optimized for...",
@@ -379747,9 +380494,48 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
+            "textInput": 0.09,
+            "textOutput": 0.3
+          }
+        }
+      },
+      {
+        "id": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+        "name": "Qwen: Qwen3 30B A3B Instruct 2507 (TEE)",
+        "description": "Qwen3-30B-A3B-Instruct-2507 is a 30.5B-parameter mixture-of-experts language model from Qwen, with 3.3B active parameters per inference. It operates in non-thinking mode and is designed for high-quality instruction following, multilingual understanding, and...",
+        "type": "chat",
+        "family": "qwen",
+        "releasedAt": "2025-07-29",
+        "knowledge": "2025-06-30",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "vision": false,
+          "structuredOutput": true,
+          "search": false,
+          "imageOutput": false,
+          "video": false,
+          "attachment": false,
+          "temperature": false
+        },
+        "contextWindow": 262144,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "currency": "USD",
+          "unit": "millionTokens",
+          "basePricing": {
             "textInput": 0.1,
-            "textOutput": 0.3,
-            "textInput_cacheRead": 0.1
+            "textOutput": 0.32,
+            "textInput_cacheRead": 0.05
           }
         }
       },
@@ -379953,6 +380739,46 @@
         }
       },
       {
+        "id": "qwen/qwen3-coder-next:tee",
+        "name": "Qwen: Qwen3 Coder Next (TEE)",
+        "description": "Qwen3-Coder-Next is an open-weight causal language model optimized for coding agents and local development workflows. It uses a sparse MoE design with 80B total parameters and only 3B activated per...",
+        "type": "chat",
+        "family": "qwen-coder",
+        "releasedAt": "2026-02-04",
+        "knowledge": null,
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "vision": false,
+          "structuredOutput": true,
+          "search": false,
+          "imageOutput": false,
+          "video": false,
+          "attachment": false,
+          "temperature": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 65536,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "currency": "USD",
+          "unit": "millionTokens",
+          "basePricing": {
+            "textInput": 0.11,
+            "textOutput": 0.8,
+            "textInput_cacheRead": 0.0495
+          }
+        }
+      },
+      {
         "id": "qwen/qwen3-next-80b-a3b-instruct",
         "name": "Qwen: Qwen3 Next 80B A3B Instruct",
         "description": "Qwen3-Next-80B-A3B-Instruct is an instruction-tuned chat model in the Qwen3-Next series optimized for fast, stable responses without “thinking” traces. It targets complex tasks across reasoning, code generation, knowledge QA, and multilingual...",
@@ -380069,6 +380895,47 @@
           "basePricing": {
             "textInput": 0.15,
             "textOutput": 0.6
+          }
+        }
+      },
+      {
+        "id": "qwen/qwen3-vl-30b-a3b-instruct:tee",
+        "name": "Qwen: Qwen3 VL 30B A3B Instruct (TEE)",
+        "description": "Qwen3-VL-30B-A3B-Instruct is a multimodal model that unifies strong text generation with visual understanding for images and videos. Its Instruct variant optimizes instruction-following for general multimodal tasks. It excels in perception...",
+        "type": "chat",
+        "family": "qwen-vl",
+        "releasedAt": "2025-10-06",
+        "knowledge": "2025-03-31",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": false,
+          "vision": true,
+          "structuredOutput": true,
+          "search": false,
+          "imageOutput": false,
+          "video": false,
+          "attachment": false,
+          "temperature": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 16384,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "currency": "USD",
+          "unit": "millionTokens",
+          "basePricing": {
+            "textInput": 0.17,
+            "textOutput": 0.65,
+            "textInput_cacheRead": 0.085
           }
         }
       },
@@ -380956,9 +381823,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.06,
-            "textOutput": 1.96,
-            "textInput_cacheRead": 0.059
+            "textInput": 0.04,
+            "textOutput": 2.3,
+            "textInput_cacheRead": 0.02
           }
         }
       },
@@ -382639,9 +383506,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.15,
-            "textOutput": 0.6,
-            "textInput_cacheRead": 0.015
+            "textInput": 0.6,
+            "textOutput": 2.4,
+            "textInput_cacheRead": 0.06
           }
         }
       },
@@ -384200,7 +385067,7 @@
           }
         },
         "contextWindow": 204800,
-        "maxOutput": 128000,
+        "maxOutput": 65535,
         "modalities": {
           "input": [
             "text"
@@ -384213,9 +385080,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.966,
-            "textOutput": 3.036,
-            "textInput_cacheRead": 0.1794
+            "textInput": 1.95,
+            "textOutput": 6.2,
+            "textInput_cacheRead": 0.312
           }
         }
       },
@@ -384256,9 +385123,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 1.25,
-            "textOutput": 4,
-            "textInput_cacheRead": 0.2
+            "textInput": 1.95,
+            "textOutput": 6.2,
+            "textInput_cacheRead": 0.312
           }
         }
       },
@@ -387421,7 +388288,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -390011,6 +390878,56 @@
             "textInput": 2,
             "textOutput": 10,
             "textInput_cacheRead": 0.2
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "kimi/kimi-k3.2-flash",
+        "name": "Kimi K3.2 Flash",
+        "description": "Smaller, faster multimodal Kimi model with a 1M-token context window and always-on reasoning for everyday coding, research, and agentic tasks",
+        "type": "chat",
+        "family": "kimi-flash",
+        "releasedAt": "2026-12-22",
+        "openWeights": false,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": false,
+          "structuredOutput": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 131072,
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.3,
+            "textOutput": 1.2,
+            "textInput_cacheRead": 0.006
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -425484,7 +426401,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -425530,7 +426447,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -440317,7 +441234,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -440362,7 +441279,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -441514,9 +442431,9 @@
             }
           ],
           "basePricing": {
-            "textInput": 2.266,
-            "textOutput": 13.596,
-            "textInput_cacheRead": 0.2266
+            "textInput": 2.06,
+            "textOutput": 12.36,
+            "textInput_cacheRead": 0.206
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -441561,9 +442478,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.6798,
-            "textOutput": 4.0788,
-            "textInput_cacheRead": 0.06798
+            "textInput": 0.38625,
+            "textOutput": 2.3175,
+            "textInput_cacheRead": 0.038625
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -441608,9 +442525,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.18128,
-            "textOutput": 1.133,
-            "textInput_cacheRead": 0.018128
+            "textInput": 0.103,
+            "textOutput": 0.64375,
+            "textInput_cacheRead": 0.0103
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -441672,9 +442589,9 @@
             }
           ],
           "basePricing": {
-            "textInput": 4.532,
-            "textOutput": 27.192,
-            "textInput_cacheRead": 0.4532
+            "textInput": 4.12,
+            "textOutput": 24.72,
+            "textInput_cacheRead": 0.412
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -441733,8 +442650,8 @@
             }
           ],
           "basePricing": {
-            "textInput": 27.192,
-            "textOutput": 163.152
+            "textInput": 15.45,
+            "textOutput": 92.7
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -441798,10 +442715,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 0.18128,
-            "textOutput": 1.08768,
-            "textInput_cacheRead": 0.018128,
-            "textInput_cacheWrite": 0.2266
+            "textInput": 0.103,
+            "textOutput": 0.618,
+            "textInput_cacheRead": 0.0103,
+            "textInput_cacheWrite": 0.12875
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -441865,10 +442782,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 4.532,
-            "textOutput": 27.192,
-            "textInput_cacheRead": 0.4532,
-            "textInput_cacheWrite": 5.665
+            "textInput": 4.12,
+            "textOutput": 24.72,
+            "textInput_cacheRead": 0.412,
+            "textInput_cacheWrite": 5.15
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -441932,10 +442849,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 1.8128,
-            "textOutput": 10.8768,
-            "textInput_cacheRead": 0.18128,
-            "textInput_cacheWrite": 2.266
+            "textInput": 1.648,
+            "textOutput": 9.888,
+            "textInput_cacheRead": 0.1648,
+            "textInput_cacheWrite": 2.06
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -441998,10 +442915,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 9.064,
-            "textOutput": 45.32,
-            "textInput_cacheRead": 0.9064,
-            "textInput_cacheWrite": 11.33
+            "textInput": 8.24,
+            "textOutput": 41.2,
+            "textInput_cacheRead": 0.824,
+            "textInput_cacheWrite": 10.3
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -442065,10 +442982,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 0.09064,
-            "textOutput": 0.4532,
-            "textInput_cacheRead": 0.009064,
-            "textInput_cacheWrite": 0.1133
+            "textInput": 0.0824,
+            "textOutput": 0.412,
+            "textInput_cacheRead": 0.00824,
+            "textInput_cacheWrite": 0.103
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -442132,10 +443049,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 1.8128,
-            "textOutput": 9.064,
-            "textInput_cacheRead": 0.18128,
-            "textInput_cacheWrite": 2.266
+            "textInput": 1.648,
+            "textOutput": 8.24,
+            "textInput_cacheRead": 0.1648,
+            "textInput_cacheWrite": 2.06
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -442198,10 +443115,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 1.8128,
-            "textOutput": 9.064,
-            "textInput_cacheRead": 0.09064,
-            "textInput_cacheWrite": 2.266
+            "textInput": 1.648,
+            "textOutput": 8.24,
+            "textInput_cacheRead": 0.0824,
+            "textInput_cacheWrite": 2.06
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -442265,10 +443182,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 0.9064,
-            "textOutput": 4.532,
-            "textInput_cacheRead": 0.04532,
-            "textInput_cacheWrite": 1.133
+            "textInput": 0.824,
+            "textOutput": 4.12,
+            "textInput_cacheRead": 0.0412,
+            "textInput_cacheWrite": 1.03
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -442331,10 +443248,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 7.2512,
-            "textOutput": 36.256,
-            "textInput_cacheRead": 0.36256,
-            "textInput_cacheWrite": 9.064
+            "textInput": 6.592,
+            "textOutput": 32.96,
+            "textInput_cacheRead": 0.3296,
+            "textInput_cacheWrite": 8.24
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -442397,10 +443314,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 1.8128,
-            "textOutput": 9.064,
-            "textInput_cacheRead": 0.09064,
-            "textInput_cacheWrite": 2.266
+            "textInput": 1.648,
+            "textOutput": 8.24,
+            "textInput_cacheRead": 0.0824,
+            "textInput_cacheWrite": 2.06
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -442463,10 +443380,10 @@
             }
           ],
           "basePricing": {
-            "textInput": 7.2512,
-            "textOutput": 36.256,
-            "textInput_cacheRead": 0.36256,
-            "textInput_cacheWrite": 9.064
+            "textInput": 6.592,
+            "textOutput": 32.96,
+            "textInput_cacheRead": 0.3296,
+            "textInput_cacheWrite": 8.24
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -458722,7 +459639,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -478126,7 +479043,7 @@
           "vision": true
         },
         "contextWindow": 131072,
-        "maxOutput": 16384,
+        "maxOutput": 131072,
         "modalities": {
           "input": [
             "text",
@@ -478470,6 +479387,43 @@
         },
         "contextWindow": 262144,
         "maxOutput": 32768,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.3165,
+            "textOutput": 0.9495,
+            "textInput_cacheRead": 0.0633
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "inclusionai/ling-3.3-flash",
+        "name": "Ling 3.3 Flash",
+        "description": "Native multimodal hybrid-linear MoE model with 564B total and 25B active parameters for scientific reasoning, coding, document understanding, and agent workflows",
+        "type": "chat",
+        "family": "ling-flash",
+        "releasedAt": "2026-12-26",
+        "openWeights": true,
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": false,
+          "structuredOutput": true,
+          "vision": true
+        },
+        "contextWindow": 262144,
+        "maxOutput": 262144,
         "modalities": {
           "input": [
             "text",
@@ -479740,7 +480694,7 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.68575,
+            "textInput": 0.60135,
             "textOutput": 3.587,
             "textInput_cacheRead": 0.15825
           },
@@ -479983,9 +480937,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.199395,
+            "textInput": 0.2532,
             "textOutput": 4.1567,
-            "textInput_cacheRead": 0.1899
+            "textInput_cacheRead": 0.1266
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -482213,9 +483167,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.1266,
+            "textInput": 0.11605,
             "textOutput": 0.844,
-            "textInput_cacheRead": 0.07385
+            "textInput_cacheRead": 0.052223
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -482563,7 +483517,7 @@
           "vision": true
         },
         "contextWindow": 262144,
-        "maxOutput": 81920,
+        "maxOutput": 65536,
         "modalities": {
           "input": [
             "text",
@@ -483419,7 +484373,7 @@
         "pricing": {
           "basePricing": {
             "textInput": 0.2743,
-            "textOutput": 1.0128,
+            "textOutput": 1.00225,
             "textInput_cacheRead": 0.0422
           },
           "currency": "USD",
@@ -483703,6 +484657,93 @@
         }
       },
       {
+        "id": "subquadratic/subq-savant-1.4",
+        "name": "SubQ Savant 1.4",
+        "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input",
+        "type": "chat",
+        "family": "subq-savant",
+        "releasedAt": "2026-12-02",
+        "openWeights": false,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": false,
+          "temperature": false,
+          "structuredOutput": true
+        },
+        "contextWindow": 4000000,
+        "maxOutput": 4000000,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.05275,
+            "textOutput": 0.26375,
+            "textInput_cacheRead": 0.01
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "subquadratic/subq-savant-1.5",
+        "name": "SubQ Savant 1.5",
+        "description": "Reasoning model for deliberate analysis, multi-step problem solving, and tool use",
+        "type": "chat",
+        "family": "subq-savant",
+        "releasedAt": "2026-12-21",
+        "openWeights": false,
+        "reasoningEffort": {
+          "enum": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": false,
+          "temperature": false,
+          "structuredOutput": true
+        },
+        "contextWindow": 4000000,
+        "maxOutput": 4000000,
+        "modalities": {
+          "input": [
+            "text"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0.05275,
+            "textOutput": 0.26375,
+            "textInput_cacheRead": 0.01
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
         "id": "tencent/hy3",
         "name": "Hy3",
         "description": "Tencent Hy reasoning model for coding, instruction following, and agent tasks",
@@ -483725,7 +484766,7 @@
           "structuredOutput": true
         },
         "contextWindow": 262144,
-        "maxOutput": 131072,
+        "maxOutput": 262144,
         "modalities": {
           "input": [
             "text"
@@ -483736,9 +484777,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.13926,
-            "textOutput": 0.55704,
-            "textInput_cacheRead": 0.034815
+            "textInput": 0.1477,
+            "textOutput": 0.6119,
+            "textInput_cacheRead": 0.036925
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -483840,7 +484881,7 @@
           "vision": true
         },
         "contextWindow": 1048576,
-        "maxOutput": 471859,
+        "maxOutput": 65536,
         "modalities": {
           "input": [
             "text",
@@ -483895,8 +484936,8 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.05908,
-            "textOutput": 0.237375,
+            "textInput": 0.07385,
+            "textOutput": 0.296455,
             "textInput_cacheRead": 0.01
           },
           "currency": "USD",
@@ -484815,9 +485856,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 1.167358,
-            "textOutput": 3.667708,
-            "textInput_cacheRead": 0.583679
+            "textInput": 1.24912,
+            "textOutput": 3.944645,
+            "textInput_cacheRead": 0.62456
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -485852,10 +486893,10 @@
       {
         "id": "umans-coder",
         "name": "Umans Coder",
-        "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
         "type": "chat",
         "family": "deepseek-flash",
-        "releasedAt": "2026-10-17",
+        "releasedAt": "2026-12-14",
         "knowledge": "2025-05",
         "openWeights": true,
         "reasoningEffort": {
@@ -485947,10 +486988,10 @@
       {
         "id": "umans-deepseek-v4.1-flash",
         "name": "DeepSeek V4.1 Flash",
-        "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
         "type": "chat",
         "family": "deepseek-flash",
-        "releasedAt": "2026-10-17",
+        "releasedAt": "2026-12-14",
         "knowledge": "2025-05",
         "openWeights": true,
         "reasoningEffort": {
@@ -485995,12 +487036,13 @@
       {
         "id": "umans-deepseek-v4.1-flash-1017",
         "name": "DeepSeek V4.1 Flash 1017",
-        "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
         "type": "chat",
         "family": "deepseek-flash",
-        "releasedAt": "2026-10-17",
+        "releasedAt": "2026-12-14",
         "knowledge": "2025-05",
         "openWeights": true,
+        "deprecated": true,
         "reasoningEffort": {
           "enum": [
             "low",
@@ -486047,7 +487089,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -486083,10 +487125,10 @@
       {
         "id": "umans-flash",
         "name": "Umans Flash",
-        "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
         "type": "chat",
         "family": "deepseek-flash",
-        "releasedAt": "2026-10-17",
+        "releasedAt": "2026-12-14",
         "knowledge": "2025-05",
         "openWeights": true,
         "reasoningEffort": {
@@ -486107,7 +487149,7 @@
           },
           "vision": true
         },
-        "contextWindow": 262144,
+        "contextWindow": 1048576,
         "maxOutput": 32768,
         "modalities": {
           "input": [
@@ -486136,6 +487178,7 @@
         "family": "glm",
         "releasedAt": "2026-08-14",
         "openWeights": true,
+        "deprecated": true,
         "reasoningEffort": {
           "enum": [
             "low",
@@ -486217,6 +487260,53 @@
             "textInput": 0.15,
             "textOutput": 0.5,
             "textInput_cacheRead": 0.03
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "umans-glm-5.4",
+        "name": "GLM 5.4",
+        "description": "Multimodal GLM flagship model for coding, agents, and complex project delivery",
+        "type": "chat",
+        "family": "glm",
+        "releasedAt": "2026-11-23",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 131071,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 1.4,
+            "textOutput": 4.4,
+            "textInput_cacheRead": 0.26
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -486322,10 +487412,10 @@
       {
         "id": "umans-coder",
         "name": "Umans Coder",
-        "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
         "type": "chat",
         "family": "deepseek-flash",
-        "releasedAt": "2026-10-17",
+        "releasedAt": "2026-12-14",
         "knowledge": "2025-05",
         "openWeights": true,
         "reasoningEffort": {
@@ -486419,10 +487509,10 @@
       {
         "id": "umans-deepseek-v4.1-flash",
         "name": "DeepSeek V4.1 Flash",
-        "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
         "type": "chat",
         "family": "deepseek-flash",
-        "releasedAt": "2026-10-17",
+        "releasedAt": "2026-12-14",
         "knowledge": "2025-05",
         "openWeights": true,
         "reasoningEffort": {
@@ -486468,12 +487558,13 @@
       {
         "id": "umans-deepseek-v4.1-flash-1017",
         "name": "DeepSeek V4.1 Flash 1017",
-        "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
         "type": "chat",
         "family": "deepseek-flash",
-        "releasedAt": "2026-10-17",
+        "releasedAt": "2026-12-14",
         "knowledge": "2025-05",
         "openWeights": true,
+        "deprecated": true,
         "reasoningEffort": {
           "enum": [
             "low",
@@ -486521,7 +487612,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -486557,10 +487648,10 @@
       {
         "id": "umans-flash",
         "name": "Umans Flash",
-        "description": "October 17 update of DeepSeek V4.1 Flash with improved reasoning, coding, agentic tasks, and visual understanding",
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
         "type": "chat",
         "family": "deepseek-flash",
-        "releasedAt": "2026-10-17",
+        "releasedAt": "2026-12-14",
         "knowledge": "2025-05",
         "openWeights": true,
         "reasoningEffort": {
@@ -486581,7 +487672,7 @@
           },
           "vision": true
         },
-        "contextWindow": 262144,
+        "contextWindow": 1048576,
         "maxOutput": 32768,
         "modalities": {
           "input": [
@@ -486611,6 +487702,7 @@
         "family": "glm",
         "releasedAt": "2026-08-14",
         "openWeights": true,
+        "deprecated": true,
         "reasoningEffort": {
           "enum": [
             "low",
@@ -486683,6 +487775,54 @@
             "text",
             "image",
             "video"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "pricing": {
+          "basePricing": {
+            "textInput": 0,
+            "textOutput": 0,
+            "textInput_cacheRead": 0,
+            "textInput_cacheWrite": 0
+          },
+          "currency": "USD",
+          "unit": "millionTokens"
+        }
+      },
+      {
+        "id": "umans-glm-5.4",
+        "name": "GLM 5.4",
+        "description": "Multimodal GLM flagship model for coding, agents, and complex project delivery",
+        "type": "chat",
+        "family": "glm",
+        "releasedAt": "2026-11-23",
+        "openWeights": true,
+        "reasoningEffort": {
+          "enum": [
+            "low",
+            "high",
+            "max"
+          ]
+        },
+        "abilities": {
+          "toolCall": true,
+          "reasoning": true,
+          "attachment": true,
+          "temperature": true,
+          "structuredOutput": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "vision": true
+        },
+        "contextWindow": 1048576,
+        "maxOutput": 131071,
+        "modalities": {
+          "input": [
+            "text",
+            "image"
           ],
           "output": [
             "text"
@@ -489256,7 +490396,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
@@ -492373,9 +493513,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.084,
-            "textOutput": 0.24,
-            "textInput_cacheRead": 0.01
+            "textInput": 0.168,
+            "textOutput": 0.48,
+            "textInput_cacheRead": 0.02
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -492417,9 +493557,9 @@
         },
         "pricing": {
           "basePricing": {
-            "textInput": 0.042,
-            "textOutput": 0.12,
-            "textInput_cacheRead": 0.005
+            "textInput": 0.084,
+            "textOutput": 0.24,
+            "textInput_cacheRead": 0.01
           },
           "currency": "USD",
           "unit": "millionTokens"
@@ -497161,7 +498301,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "reasoningEffort": {
           "enum": [
@@ -498181,59 +499321,6 @@
             "textOutput": 12.5,
             "textInput_cacheRead": 0.25,
             "textInput_cacheWrite": 3.125
-          }
-        }
-      },
-      {
-        "id": "anthropic/claude-opus-4.8-fast",
-        "name": "Claude Opus 4.8 (Fast)",
-        "description": "Opus 4.8 is a focused upgrade to Opus 4.7 and is Anthropic's best generally available model for coding, agentic tasks, and enterprise workflows. It builds on the strengths of previous Opus models with stronger performance on complex, multi-step coding tasks. Anthropic recommends using it on long-horizon coding and agentic tasks. It is also stronger on professional work, including document drafting, data analysis, and presentations.",
-        "type": "chat",
-        "family": "claude-opus",
-        "releasedAt": "2026-05-28",
-        "knowledge": "2026-01",
-        "openWeights": false,
-        "reasoningEffort": {
-          "enum": [
-            "none",
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
-        },
-        "abilities": {
-          "toolCall": true,
-          "reasoning": true,
-          "vision": true,
-          "structuredOutput": true,
-          "search": false,
-          "imageOutput": false,
-          "video": false,
-          "attachment": true,
-          "temperature": true
-        },
-        "contextWindow": 1000000,
-        "maxOutput": 128000,
-        "modalities": {
-          "input": [
-            "text",
-            "image",
-            "pdf"
-          ],
-          "output": [
-            "text"
-          ]
-        },
-        "pricing": {
-          "currency": "USD",
-          "unit": "millionTokens",
-          "basePricing": {
-            "textInput": 10,
-            "textOutput": 50,
-            "textInput_cacheRead": 1,
-            "textInput_cacheWrite": 12.5
           }
         }
       },
@@ -503402,8 +504489,8 @@
           "attachment": true,
           "temperature": false
         },
-        "contextWindow": 1000000,
-        "maxOutput": 1000000,
+        "contextWindow": 1048576,
+        "maxOutput": 1048576,
         "modalities": {
           "input": [
             "text",
@@ -503452,8 +504539,8 @@
           "attachment": true,
           "temperature": false
         },
-        "contextWindow": 1000000,
-        "maxOutput": 1000000,
+        "contextWindow": 1048576,
+        "maxOutput": 1048576,
         "modalities": {
           "input": [
             "text",
@@ -508127,6 +509214,32 @@
         "description": "Drex Max v2 is Nace AI's multimodal evaluation model for boolean, choice, and score questions over text and images. It returns structured answers and probability distributions, with gains over v1.2 on expert questions, tool selection, and agent run review. Its 262,144-token limit applies to the whole packed request, including shared state, images, all questions, formatting, and decision markers.",
         "type": "decision",
         "releasedAt": "2026-12-11",
+        "abilities": {
+          "toolCall": false,
+          "reasoning": false,
+          "vision": true,
+          "structuredOutput": false,
+          "search": false,
+          "imageOutput": false,
+          "video": false
+        },
+        "contextWindow": 262144,
+        "pricing": {
+          "currency": "USD",
+          "unit": "millionTokens",
+          "basePricing": {
+            "textInput": 0.035,
+            "textOutput": 0
+          }
+        },
+        "api": null
+      },
+      {
+        "id": "nace-ai/drex-max-v2.5",
+        "name": "Drex Max v2.5",
+        "description": "Drex Max v2.5 is Nace AI's current multimodal decision model for boolean, choice, and score questions over text and images, such as reading a screenshot to choose an agent's next action. It returns structured answers and probability distributions. Its 262,144-token limit applies to the whole packed request, including shared state, images, all questions, formatting, and decision markers.",
+        "type": "decision",
+        "releasedAt": "2026-12-24",
         "abilities": {
           "toolCall": false,
           "reasoning": false,
@@ -515521,7 +516634,7 @@
       {
         "id": "tencent/hy4.1-flash",
         "name": "Tencent Hy4.1 Flash",
-        "description": "Tencent Hy4.1 Flash is the upgraded Hy4 Flash: scaled-up post-training brings major gains in knowledge work, frontend development and computer use. With roughly a quarter of the active parameters of the flagship Hy4, it runs faster and costs less while performing on par with flagship open-source models on everyday tasks, and suits high-volume workloads such as coding assistance, agent workflows, document and chart understanding, and daily office work. It supports deep reasoning, tool calling, structured outputs, prompt caching, and image and video input, with a 1M-token context window.",
+        "description": "Tencent Hy4.1 Flash is the upgraded Hy4 Flash, a 220B-parameter mixture-of-experts model with about 12B active parameters, built for coding, agent workflows, slides, documents and spreadsheets, frontend generation and computer use. It takes text and image input (up to 30 images per request) with a 1M-token context window, and supports reasoning, tool calling, structured outputs and implicit prompt caching.",
         "type": "chat",
         "family": "hy-flash",
         "releasedAt": "2026-12-23",
@@ -515543,8 +516656,8 @@
           "attachment": true,
           "temperature": true
         },
-        "contextWindow": 1024000,
-        "maxOutput": 64000,
+        "contextWindow": 1048576,
+        "maxOutput": 131072,
         "modalities": {
           "input": [
             "text",
@@ -515558,9 +516671,9 @@
           "currency": "USD",
           "unit": "millionTokens",
           "basePricing": {
-            "textInput": 0.07,
-            "textOutput": 0.281,
-            "textInput_cacheRead": 0.003
+            "textInput": 0.056,
+            "textOutput": 0.2248,
+            "textInput_cacheRead": 0.0024
           }
         }
       },
@@ -517298,7 +518411,7 @@
           "temperature": true
         },
         "contextWindow": 1000000,
-        "maxOutput": 1000000,
+        "maxOutput": 131072,
         "modalities": {
           "input": [
             "text"
@@ -524099,7 +525212,7 @@
         "type": "chat",
         "family": "ergo",
         "releasedAt": "2026-12-01",
-        "knowledge": "2026-05",
+        "knowledge": "2026-06",
         "openWeights": true,
         "abilities": {
           "toolCall": true,
